@@ -1,0 +1,1384 @@
+{
+  "version": 1,
+  "app": "BOSS 公司联系人",
+  "updatedAt": "2026-12-08T05:55:32.837Z",
+  "companies": [
+    {
+      "name": "seeed",
+      "region": "sz",
+      "loc": "深圳 宝安区 西乡",
+      "companyPhone": "0755-86095676",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18002117927-沙先生",
+          "name": "沙先生",
+          "title": "HR",
+          "job": "普工/操作工",
+          "phone": "18002117927"
+        }
+      ]
+    },
+    {
+      "name": "伯恩光学",
+      "region": "sz",
+      "loc": "深圳 坪山区 坪山",
+      "companyPhone": "0755-28663399",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13172727750-杨女士",
+          "name": "杨女士",
+          "title": "人事 HR",
+          "job": "100%直招！免体检急招短期/长期工月入7K起",
+          "phone": "13172727750"
+        }
+      ]
+    },
+    {
+      "name": "埠丰电子",
+      "region": "sz",
+      "loc": "深圳 宝安区 福永",
+      "companyPhone": "13418467693",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15920097580-曾礼奎",
+          "name": "曾礼奎",
+          "title": "厂长助理",
+          "job": "SMT带班工程师",
+          "phone": "15920097580"
+        }
+      ]
+    },
+    {
+      "name": "东华智造",
+      "region": "sz",
+      "loc": "深圳 宝安区 西乡",
+      "companyPhone": "13828864673",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13392825782-张女士",
+          "name": "张女士",
+          "title": "行政人事专员",
+          "job": "smt操作员",
+          "phone": "13392825782"
+        }
+      ]
+    },
+    {
+      "name": "冠威尔",
+      "region": "sz",
+      "loc": "深圳 宝安区 福永",
+      "companyPhone": "17309151103",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13360973336-李艳",
+          "name": "李艳",
+          "title": "经理",
+          "job": "SMT 品质主管",
+          "phone": "13360973336"
+        }
+      ]
+    },
+    {
+      "name": "华洛电子",
+      "region": "sz",
+      "loc": "深圳 宝安区 福永",
+      "companyPhone": "15710817587",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18824324803-李女士",
+          "name": "李女士",
+          "title": "行政",
+          "job": "SMT工程师",
+          "phone": "18824324803"
+        }
+      ]
+    },
+    {
+      "name": "辉煌达人力资源",
+      "region": "sz",
+      "loc": "深圳 宝安区 沙井",
+      "companyPhone": "13632982518",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13418701097-方端",
+          "name": "方端",
+          "title": "人才经纪人",
+          "job": "包吃住厂内宿舍普通工衣满16即可",
+          "phone": "13418701097"
+        }
+      ]
+    },
+    {
+      "name": "捷创电子商务",
+      "region": "sz",
+      "loc": "深圳 宝安区 沙井",
+      "companyPhone": "400-8810-820",
+      "companyPhoneSource": "公司官网",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13600446267-李女士",
+          "name": "李女士",
+          "title": "人力主管",
+          "job": "电子厂普工",
+          "phone": "13600446267"
+        }
+      ]
+    },
+    {
+      "name": "经纬星辉",
+      "region": "sz",
+      "loc": "深圳 宝安区 固戍",
+      "companyPhone": "13590191336",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13113846916-李女士",
+          "name": "李女士",
+          "title": "人事行政专员",
+          "job": "SMT跟线工程师",
+          "phone": "13113846916"
+        }
+      ]
+    },
+    {
+      "name": "康拓实业",
+      "region": "sz",
+      "loc": "深圳",
+      "companyPhone": "17727910854",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18898568514-阮女士",
+          "name": "阮女士",
+          "title": "人事行政部主管",
+          "job": "SMT设备工程师",
+          "phone": "18898568514"
+        }
+      ]
+    },
+    {
+      "name": "励骏光电",
+      "region": "sz",
+      "loc": "深圳 龙华区 观澜",
+      "companyPhone": "13715369900",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15361863502-孙元盛",
+          "name": "孙元盛",
+          "title": "人事HRBP",
+          "job": "NPI工艺工程师",
+          "phone": "15361863502"
+        }
+      ]
+    },
+    {
+      "name": "联达奇",
+      "region": "sz",
+      "loc": "深圳 宝安区 石岩",
+      "companyPhone": "18620376193",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18718571690-邓女士",
+          "name": "邓女士",
+          "title": "人事",
+          "job": "设备操作生产领班",
+          "phone": "18718571690"
+        }
+      ]
+    },
+    {
+      "name": "全球威科技",
+      "region": "sz",
+      "loc": "深圳 宝安区 石岩",
+      "companyPhone": "18038039995",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15073569200-王瑶凤",
+          "name": "王瑶凤",
+          "title": "HR",
+          "job": "SMT操作员",
+          "phone": "15073569200"
+        }
+      ]
+    },
+    {
+      "name": "瑞凌实业",
+      "region": "sz",
+      "loc": "深圳 宝安区 福永",
+      "companyPhone": "0755-27345888",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13760126331-张女士",
+          "name": "张女士",
+          "title": "人事",
+          "job": "SMT操作员",
+          "phone": "13760126331"
+        }
+      ]
+    },
+    {
+      "name": "深圳金宝通电子",
+      "region": "sz",
+      "loc": "深圳 龙岗区 丹竹头",
+      "companyPhone": "0755-84736036",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13928429901-季海霞",
+          "name": "季海霞",
+          "title": "招聘经理",
+          "job": "SMT工艺技术员",
+          "phone": "13928429901"
+        }
+      ]
+    },
+    {
+      "name": "深圳淜鼎科技有限公司",
+      "region": "sz",
+      "loc": "深圳 宝安区 松岗",
+      "companyPhone": "",
+      "companyPhoneSource": "",
+      "note": "",
+      "hrs": [
+        {
+          "id": "17623387470-柳女士",
+          "name": "柳女士",
+          "title": "人事专员",
+          "job": "急聘技术员（大专生专场）",
+          "phone": "17623387470"
+        }
+      ]
+    },
+    {
+      "name": "深圳深技",
+      "region": "sz",
+      "loc": "深圳 宝安区 沙井",
+      "companyPhone": "0755-66878986",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18218715180-伍女士",
+          "name": "伍女士",
+          "title": "人力资源主管",
+          "job": "me工程师",
+          "phone": "18218715180"
+        }
+      ]
+    },
+    {
+      "name": "深圳市安悦米电子科技",
+      "region": "sz",
+      "loc": "深圳 宝安区 西乡",
+      "companyPhone": "",
+      "companyPhoneSource": "",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15986664236-匡红卫",
+          "name": "匡红卫",
+          "title": "招聘者",
+          "job": "PE工程师",
+          "phone": "15986664236"
+        }
+      ]
+    },
+    {
+      "name": "深圳市泓强精密电子有限公司",
+      "region": "sz",
+      "loc": "深圳",
+      "companyPhone": "15220232925",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15220232925-付光东",
+          "name": "付光东",
+          "title": "经理",
+          "job": "普工/操作工",
+          "phone": "15220232925"
+        }
+      ]
+    },
+    {
+      "name": "深圳市沛盛电子科技",
+      "region": "sz",
+      "loc": "深圳 宝安区 福永",
+      "companyPhone": "0755-27212069",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18566220508-李女士",
+          "name": "李女士",
+          "title": "人事行政专员",
+          "job": "高级IE技术员",
+          "phone": "18566220508"
+        }
+      ]
+    },
+    {
+      "name": "深圳市人和通人力资源",
+      "region": "sz",
+      "loc": "深圳 宝安区 沙井",
+      "companyPhone": "13689510911",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18219031275-陈研妃",
+          "name": "陈研妃",
+          "title": "人才经纪人",
+          "job": "smt操作员",
+          "phone": "18219031275"
+        }
+      ]
+    },
+    {
+      "name": "圣旭电子科技有限公司",
+      "region": "sz",
+      "loc": "深圳 宝安区 石岩",
+      "companyPhone": "0755-26686106",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18279958800-刘女士",
+          "name": "刘女士",
+          "title": "HR",
+          "job": "PCBA SMT业务员",
+          "phone": "18279958800"
+        }
+      ]
+    },
+    {
+      "name": "时凯",
+      "region": "sz",
+      "loc": "深圳 宝安区 福永",
+      "companyPhone": "0755-27850692",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13713934304-胡丕君",
+          "name": "胡丕君",
+          "title": "人事经理",
+          "job": "SMT技术员",
+          "phone": "13713934304"
+        }
+      ]
+    },
+    {
+      "name": "思谋科技",
+      "region": "sz",
+      "loc": "深圳 宝安区 福永",
+      "companyPhone": "0755-86545740",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "17727946123-郭女士",
+          "name": "郭女士",
+          "title": "招聘经理",
+          "job": "工艺工程师 (MJ001105)",
+          "phone": "17727946123"
+        }
+      ]
+    },
+    {
+      "name": "拓睿璞科技有限公司",
+      "region": "sz",
+      "loc": "深圳 宝安区 石岩",
+      "companyPhone": "0755-29003003",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13670270963-林琳",
+          "name": "林琳",
+          "title": "行政管理",
+          "job": "smt技术员",
+          "phone": "13670270963"
+        }
+      ]
+    },
+    {
+      "name": "腾腾高科",
+      "region": "sz",
+      "loc": "深圳 宝安区 石岩",
+      "companyPhone": "18127046983",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18124145964-杨女士",
+          "name": "杨女士",
+          "title": "HR",
+          "job": "SMT物料员",
+          "phone": "18124145964"
+        }
+      ]
+    },
+    {
+      "name": "旺利兴",
+      "region": "sz",
+      "loc": "深圳 宝安区 沙井",
+      "companyPhone": "18818776783",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13686836005-董女士",
+          "name": "董女士",
+          "title": "行政人力主管",
+          "job": "SMT技术员",
+          "phone": "13686836005"
+        }
+      ]
+    },
+    {
+      "name": "鑫泰晨科技",
+      "region": "sz",
+      "loc": "深圳 宝安区 沙井",
+      "companyPhone": "13684936367",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18924675199-张先生",
+          "name": "张先生",
+          "title": "人事",
+          "job": "FUJI技术员",
+          "phone": "18924675199"
+        }
+      ]
+    },
+    {
+      "name": "鑫西来科技",
+      "region": "sz",
+      "loc": "深圳 龙岗区 龙岗宝荷",
+      "companyPhone": "13713792677",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "19806658589-尚九红",
+          "name": "尚九红",
+          "title": "招聘经理",
+          "job": "普工/操作工 独立岗位纯包吃住 到手6800+",
+          "phone": "19806658589"
+        }
+      ]
+    },
+    {
+      "name": "兴广正",
+      "region": "sz",
+      "loc": "深圳 宝安区 新安",
+      "companyPhone": "13428981258",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18033401848-荣先生",
+          "name": "荣先生",
+          "title": "总经理",
+          "job": "smt贴片厂 操作员 物料员 QC品检",
+          "phone": "18033401848"
+        }
+      ]
+    },
+    {
+      "name": "易可美科技",
+      "region": "sz",
+      "loc": "深圳 宝安区 沙井",
+      "companyPhone": "18588428128",
+      "companyPhoneSource": "水滴信用",
+      "note": "",
+      "hrs": [
+        {
+          "id": "17724643628-潘女士",
+          "name": "潘女士",
+          "title": "人事",
+          "job": "热压工艺工程师",
+          "phone": "17724643628"
+        }
+      ]
+    },
+    {
+      "name": "昂牛创新",
+      "region": "gd",
+      "loc": "惠州 惠阳区 秋长",
+      "companyPhone": "13725512527",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13530781231-李女士",
+          "name": "李女士",
+          "title": "人资专员",
+          "job": "工程技术员(A211626)",
+          "phone": "13530781231"
+        }
+      ]
+    },
+    {
+      "name": "博创新",
+      "region": "gd",
+      "loc": "东莞 黄江镇 梅塘田心",
+      "companyPhone": "17688731679",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13430796374-唐清",
+          "name": "唐清",
+          "title": "招聘者",
+          "job": "SMT操作员",
+          "phone": "13430796374"
+        }
+      ]
+    },
+    {
+      "name": "东莞立讯精密工业",
+      "region": "gd",
+      "loc": "东莞 清溪镇 香芒东路",
+      "companyPhone": "0769-38800888",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13829267252-彭女士",
+          "name": "彭女士",
+          "title": "招聘专员",
+          "job": "电子厂直招操作工",
+          "phone": "13829267252"
+        }
+      ]
+    },
+    {
+      "name": "东莞市瑞祥精密",
+      "region": "gd",
+      "loc": "东莞",
+      "companyPhone": "18819110573",
+      "companyPhoneSource": "公司官网",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13168975679-梁志军",
+          "name": "梁志军",
+          "title": "人力资源总监",
+          "job": "普工/操作工",
+          "phone": "13168975679"
+        }
+      ]
+    },
+    {
+      "name": "东莞以凡泰",
+      "region": "gd",
+      "loc": "东莞",
+      "companyPhone": "18682487229",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18820329306-马女士",
+          "name": "马女士",
+          "title": "人事",
+          "job": "工艺工程师",
+          "phone": "18820329306"
+        }
+      ]
+    },
+    {
+      "name": "国恒智能科技",
+      "region": "gd",
+      "loc": "惠州",
+      "companyPhone": "13927306002",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13750452653-郑女士",
+          "name": "郑女士",
+          "title": "人事招聘专员",
+          "job": "SMT操作员【两班倒】",
+          "phone": "13750452653"
+        }
+      ]
+    },
+    {
+      "name": "海格科技",
+      "region": "gd",
+      "loc": "惠州",
+      "companyPhone": "0752-5750098",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15089257210-潘女士",
+          "name": "潘女士",
+          "title": "招聘者",
+          "job": "工艺工程师",
+          "phone": "15089257210"
+        }
+      ]
+    },
+    {
+      "name": "航嘉",
+      "region": "gd",
+      "loc": "河源",
+      "companyPhone": "0762-2285023",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13272106621-尹素素",
+          "name": "尹素素",
+          "title": "招聘主管",
+          "job": "SMT程序员",
+          "phone": "13272106621"
+        }
+      ]
+    },
+    {
+      "name": "华通电脑（惠州）有限公司",
+      "region": "gd",
+      "loc": "惠州 惠城区 仲恺",
+      "companyPhone": "0752-6301111",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18675269037-黄雪艳",
+          "name": "黄雪艳",
+          "title": "招聘专员",
+          "job": "不限专业/大专专属岗/双轨培养/晋升快",
+          "phone": "18675269037"
+        }
+      ]
+    },
+    {
+      "name": "华通精密有限公司",
+      "region": "gd",
+      "loc": "惠州",
+      "companyPhone": "0752-6300888",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18948571461-吴先生",
+          "name": "吴先生",
+          "title": "招聘专员",
+          "job": "操作员非流水线/包吃住/免费体检/五险一金",
+          "phone": "18948571461"
+        }
+      ]
+    },
+    {
+      "name": "华显光电(惠州)",
+      "region": "gd",
+      "loc": "惠州 惠城区 仲恺",
+      "companyPhone": "0752-5898888",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13059513703-李女士",
+          "name": "李女士",
+          "title": "HR",
+          "job": "纯坐班+当天分宿舍，入职拎包住",
+          "phone": "13059513703"
+        }
+      ]
+    },
+    {
+      "name": "惠州英迈智造科技",
+      "region": "gd",
+      "loc": "惠州",
+      "companyPhone": "15722908817",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "17329708880-刘女士",
+          "name": "刘女士",
+          "title": "人事",
+          "job": "维修员",
+          "phone": "17329708880"
+        }
+      ]
+    },
+    {
+      "name": "剑芯科技",
+      "region": "gd",
+      "loc": "中山",
+      "companyPhone": "15018525532",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18125249360-方先生",
+          "name": "方先生",
+          "title": "人事负责人",
+          "job": "工艺技术员（PIE）| 智能锁工厂直招",
+          "phone": "18125249360"
+        }
+      ]
+    },
+    {
+      "name": "精研科技",
+      "region": "gd",
+      "loc": "惠州 惠城区 潼侨",
+      "companyPhone": "0752-3232666",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13068206521-谢女士",
+          "name": "谢女士",
+          "title": "HRBP",
+          "job": "外观检验员",
+          "phone": "13068206521"
+        }
+      ]
+    },
+    {
+      "name": "蓝原科技",
+      "region": "gd",
+      "loc": "惠州",
+      "companyPhone": "19902528014",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13680826986-陈永艳",
+          "name": "陈永艳",
+          "title": "人事行政经理",
+          "job": "普工/操作工",
+          "phone": "13680826986"
+        }
+      ]
+    },
+    {
+      "name": "朗达工业",
+      "region": "gd",
+      "loc": "惠州 惠城区 仲恺",
+      "companyPhone": "13713539523",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13434431630-黄女士",
+          "name": "黄女士",
+          "title": "人事专员",
+          "job": "AOI工程师",
+          "phone": "13434431630"
+        }
+      ]
+    },
+    {
+      "name": "七曜智造",
+      "region": "gd",
+      "loc": "东莞 寮步镇 滨海湾新区",
+      "companyPhone": "0755-29433823",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18925832603-王女士",
+          "name": "王女士",
+          "title": "人力行政经理",
+          "job": "SMT操机员",
+          "phone": "18925832603"
+        }
+      ]
+    },
+    {
+      "name": "融汇科技",
+      "region": "gd",
+      "loc": "惠州 博罗县 石湾",
+      "companyPhone": "13823526698",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18927360388-吕志红",
+          "name": "吕志红",
+          "title": "人事经理",
+          "job": "电子pe工程师",
+          "phone": "18927360388"
+        }
+      ]
+    },
+    {
+      "name": "软通动力",
+      "region": "gd",
+      "loc": "惠州 惠城区 仲恺",
+      "companyPhone": "010-58749000",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "17335190102-柴女士",
+          "name": "柴女士",
+          "title": "招聘者",
+          "job": "pcba单板工艺+东莞异地招聘",
+          "phone": "17335190102"
+        }
+      ]
+    },
+    {
+      "name": "润和软件",
+      "region": "gd",
+      "loc": "东莞 大朗镇 水平广场",
+      "companyPhone": "025-52668870",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15151177202-张女士",
+          "name": "张女士",
+          "title": "招聘者",
+          "job": "单板工艺工程师",
+          "phone": "15151177202"
+        }
+      ]
+    },
+    {
+      "name": "施美克化工有限公司",
+      "region": "gd",
+      "loc": "惠州",
+      "companyPhone": "0752-3524532",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15207520714-张强",
+          "name": "张强",
+          "title": "HR",
+          "job": "投料工",
+          "phone": "15207520714"
+        }
+      ]
+    },
+    {
+      "name": "施奈仕实业有限公司",
+      "region": "gd",
+      "loc": "东莞",
+      "companyPhone": "0769-81025555",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13652589130-缪体英",
+          "name": "缪体英",
+          "title": "HRBP",
+          "job": "IE工艺工程师",
+          "phone": "13652589130"
+        }
+      ]
+    },
+    {
+      "name": "顺络电子",
+      "region": "gd",
+      "loc": "东莞",
+      "companyPhone": "0769-29837876",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13332941808-张彬",
+          "name": "张彬",
+          "title": "HRBP",
+          "job": "工艺工程师/主管",
+          "phone": "13332941808"
+        }
+      ]
+    },
+    {
+      "name": "微科光电",
+      "region": "gd",
+      "loc": "东莞 万江街道 水蛇涌",
+      "companyPhone": "0769-22268939",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15992839925-黄女士",
+          "name": "黄女士",
+          "title": "招聘专员",
+          "job": "普工",
+          "phone": "15992839925"
+        }
+      ]
+    },
+    {
+      "name": "欣旺达",
+      "region": "gd",
+      "loc": "惠州",
+      "companyPhone": "0755-29516888",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "19530669232-喻鹏",
+          "name": "喻鹏",
+          "title": "招聘专员",
+          "job": "普工/操作工",
+          "phone": "19530669232"
+        }
+      ]
+    },
+    {
+      "name": "欣旺达能源科技",
+      "region": "gd",
+      "loc": "惠州",
+      "companyPhone": "0755-22670380",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15875503852-李丁",
+          "name": "李丁",
+          "title": "招聘HR",
+          "job": "普工招聘",
+          "phone": "15875503852"
+        }
+      ]
+    },
+    {
+      "name": "信华精机有限公司",
+      "region": "gd",
+      "loc": "惠州",
+      "companyPhone": "0752-2602373",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13928328182-朱慧丽",
+          "name": "朱慧丽",
+          "title": "人事副经理",
+          "job": "smt技术员",
+          "phone": "13928328182"
+        }
+      ]
+    },
+    {
+      "name": "云久鸿",
+      "region": "gd",
+      "loc": "惠州 惠城区 仲恺",
+      "companyPhone": "0755-23209701",
+      "companyPhoneSource": "公司官网",
+      "note": "",
+      "hrs": [
+        {
+          "id": "19098739425-唐孜",
+          "name": "唐孜",
+          "title": "人才经纪人",
+          "job": "惠州惠城【包吃住+公寓宿舍】月7K",
+          "phone": "19098739425"
+        }
+      ]
+    },
+    {
+      "name": "中山市木林森光电科技",
+      "region": "gd",
+      "loc": "中山 小榄镇 泰丰",
+      "companyPhone": "0760-22186110",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "19310687134-黄霞妃",
+          "name": "黄霞妃",
+          "title": "人事专员",
+          "job": "灯条工艺工程师",
+          "phone": "19310687134"
+        }
+      ]
+    },
+    {
+      "name": "助人就业",
+      "region": "gd",
+      "loc": "惠州 惠阳区 淡水",
+      "companyPhone": "",
+      "companyPhoneSource": "",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15974255988-黎杰明",
+          "name": "黎杰明",
+          "title": "人才经纪人",
+          "job": "上市公司直招技术员无需经验7500+，包吃住",
+          "phone": "15974255988"
+        }
+      ]
+    },
+    {
+      "name": "安庆威灵汽车部件",
+      "region": "other",
+      "loc": "安庆",
+      "companyPhone": "0556-5177704",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15357819520-汪女士",
+          "name": "汪女士",
+          "title": "招聘专员",
+          "job": "加工中心工艺员",
+          "phone": "15357819520"
+        }
+      ]
+    },
+    {
+      "name": "华美兴泰HAME",
+      "region": "other",
+      "loc": "湘西土家族苗族自治州",
+      "companyPhone": "0743-4222178",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "17868913080-俞女士",
+          "name": "俞女士",
+          "title": "HRBP",
+          "job": "SMT工程师",
+          "phone": "17868913080"
+        }
+      ]
+    },
+    {
+      "name": "乐利电子",
+      "region": "other",
+      "loc": "台州 温岭市 九龙",
+      "companyPhone": "0576-89687228",
+      "companyPhoneSource": "公司官网",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15968635036-陆蹦",
+          "name": "陆蹦",
+          "title": "人力总监",
+          "job": "smt程序员",
+          "phone": "15968635036"
+        }
+      ]
+    },
+    {
+      "name": "联桥科技有限公司",
+      "region": "other",
+      "loc": "许昌 建安区 文峰北路",
+      "companyPhone": "17703749952",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18903748860-王亚楠",
+          "name": "王亚楠",
+          "title": "人事行政经理",
+          "job": "SMT设备工程师",
+          "phone": "18903748860"
+        }
+      ]
+    },
+    {
+      "name": "宁波星昊汽车电子科技",
+      "region": "other",
+      "loc": "宁波 海曙区 集士港",
+      "companyPhone": "0574-88510616",
+      "companyPhoneSource": "公司官网",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18368883967-李倩梅",
+          "name": "李倩梅",
+          "title": "招聘者",
+          "job": "品质主管（PCBA）",
+          "phone": "18368883967"
+        }
+      ]
+    },
+    {
+      "name": "润芯微",
+      "region": "other",
+      "loc": "湖州 南浔区 东迁",
+      "companyPhone": "0521-83876386",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15370335381-张磊",
+          "name": "张磊",
+          "title": "高级招聘HR",
+          "job": "NPI工程师",
+          "phone": "15370335381"
+        }
+      ]
+    },
+    {
+      "name": "厦门天马",
+      "region": "other",
+      "loc": "厦门 翔安区 马巷",
+      "companyPhone": "0592-3758888",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18551470708-罗雪莲",
+          "name": "罗雪莲",
+          "title": "经理",
+          "job": "CIM机械手设备维修",
+          "phone": "18551470708"
+        }
+      ]
+    },
+    {
+      "name": "势航网络",
+      "region": "other",
+      "loc": "南通",
+      "companyPhone": "0513-85550818",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18344702680-孙平安",
+          "name": "孙平安",
+          "title": "人事",
+          "job": "DIP设备工程师",
+          "phone": "18344702680"
+        }
+      ]
+    },
+    {
+      "name": "舜宇集团",
+      "region": "other",
+      "loc": "宁波",
+      "companyPhone": "0574-62538286",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "17319308643-梁好运",
+          "name": "梁好运",
+          "title": "高级人事专员",
+          "job": "电子厂普工 包吃住 当天安排宿舍",
+          "phone": "17319308643"
+        }
+      ]
+    },
+    {
+      "name": "天马微电子",
+      "region": "other",
+      "loc": "厦门 翔安区 马巷",
+      "companyPhone": "0755-36351000",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15711582495-叶子萍",
+          "name": "叶子萍",
+          "title": "HR招聘经理",
+          "job": "机修工",
+          "phone": "15711582495"
+        }
+      ]
+    },
+    {
+      "name": "丸旭电子",
+      "region": "other",
+      "loc": "上海 嘉定区 安亭",
+      "companyPhone": "021-39596223",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15998580265-孙女士",
+          "name": "孙女士",
+          "title": "人事",
+          "job": "AOI技术员",
+          "phone": "15998580265"
+        }
+      ]
+    },
+    {
+      "name": "微创软件",
+      "region": "other",
+      "loc": "武汉 洪山区 关山",
+      "companyPhone": "021-24086688",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18251998613-张女士",
+          "name": "张女士",
+          "title": "HR",
+          "job": "无源器件技术员",
+          "phone": "18251998613"
+        }
+      ]
+    },
+    {
+      "name": "温州科丰",
+      "region": "other",
+      "loc": "温州",
+      "companyPhone": "0577-86355881",
+      "companyPhoneSource": "公司官网",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13587603620-陈女士",
+          "name": "陈女士",
+          "title": "人资主管",
+          "job": "工艺工程师",
+          "phone": "13587603620"
+        }
+      ]
+    },
+    {
+      "name": "壹柒文化",
+      "region": "other",
+      "loc": "孝感 孝南区 乾坤大道",
+      "companyPhone": "18672299661",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "18671214493-杨女士",
+          "name": "杨女士",
+          "title": "招聘者",
+          "job": "工艺工程师",
+          "phone": "18671214493"
+        }
+      ]
+    },
+    {
+      "name": "猿铁电子",
+      "region": "other",
+      "loc": "上海 嘉定区 马陆",
+      "companyPhone": "021-69112733",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13122712401-段先生",
+          "name": "段先生",
+          "title": "人力资源部经理",
+          "job": "NPI工程师",
+          "phone": "13122712401"
+        }
+      ]
+    },
+    {
+      "name": "长沙睿拓智能科技",
+      "region": "other",
+      "loc": "益阳 赫山区 团圆路",
+      "companyPhone": "13506556124",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "19021794451-唐胜男",
+          "name": "唐胜男",
+          "title": "人事经理",
+          "job": "pe工程师",
+          "phone": "19021794451"
+        }
+      ]
+    },
+    {
+      "name": "浙江力高动力",
+      "region": "other",
+      "loc": "湖州 吴兴区 凤凰",
+      "companyPhone": "0551-66105555",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "17348622011-周女士",
+          "name": "周女士",
+          "title": "人力招聘专员",
+          "job": "aoi技术员",
+          "phone": "17348622011"
+        }
+      ]
+    },
+    {
+      "name": "浙江龙讯集团有限公司",
+      "region": "other",
+      "loc": "宁波 鄞州区 姜山",
+      "companyPhone": "0574-88196262",
+      "companyPhoneSource": "企查查",
+      "note": "",
+      "hrs": [
+        {
+          "id": "13251964032-张瑜",
+          "name": "张瑜",
+          "title": "人事主管",
+          "job": "smt熟练工",
+          "phone": "13251964032"
+        }
+      ]
+    },
+    {
+      "name": "浙江同瑞达电子",
+      "region": "other",
+      "loc": "嘉兴 嘉善县 罗星",
+      "companyPhone": "13650249993",
+      "companyPhoneSource": "水滴信用",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15893199371-于女士",
+          "name": "于女士",
+          "title": "人事前台",
+          "job": "dip插件工程师",
+          "phone": "15893199371"
+        }
+      ]
+    },
+    {
+      "name": "智汇集团",
+      "region": "other",
+      "loc": "嘉兴 海盐县 西塘桥",
+      "companyPhone": "0512-66618500",
+      "companyPhoneSource": "公司官网",
+      "note": "",
+      "hrs": [
+        {
+          "id": "15358435605-王先生",
+          "name": "王先生",
+          "title": "人才经纪人",
+          "job": "急招高级SMT技术员/包吃住/缴纳五险10K+",
+          "phone": "15358435605"
+        }
+      ]
+    }
+  ]
+}
