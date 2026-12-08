@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f3f6">
+<meta name="format-detection" content="telephone=no">
+<title>BOSS直聘联系人</title>
+<style>
+  :root{
+    --bg:#f2f3f6; --card:#fff; --text:#14161b; --sub:#4b5563; --muted:#8a919e;
+    --line:#e7e9ef; --accent:#2563eb; --accent-bg:#edf3ff; --accent-line:#dce7fd;
+    --note:#b45309; --note-bg:#fff7e8; --note-line:#f3cf8a;
+    --radius:16px; --shadow:0 1px 2px rgba(17,24,39,.05),0 1px 1px rgba(17,24,39,.03);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;padding:0;min-height:100vh;
+    background:radial-gradient(1100px 380px at 50% -180px,#fff 0,rgba(255,255,255,0) 70%),var(--bg);
+    color:var(--text);
+    font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.lock{overflow:hidden;}
+  [hidden]{display:none !important;}
+
+  /* 顶栏 */
+  .appbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(242,243,246,.86);
+    -webkit-backdrop-filter:saturate(180%) blur(16px);
+    backdrop-filter:saturate(180%) blur(16px);
+    border-bottom:1px solid rgba(17,24,39,.05);
+    padding:calc(env(safe-area-inset-top,0px) + 12px) 0 10px;
+  }
+  .appbar-inner{max-width:640px;margin:0 auto;padding:0 16px;}
+  .title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;}
+  h1{font-size:19px;line-height:1.2;letter-spacing:-.01em;margin:0;font-weight:700;}
+  .total{
+    flex:none;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;
+    background:#fff;border:1px solid var(--line);padding:3px 9px;border-radius:999px;
+  }
+  .search{position:relative;display:flex;align-items:center;}
+  .search-icon{position:absolute;left:13px;width:17px;height:17px;color:#9aa1ac;pointer-events:none;}
+  #search{
+    width:100%;height:46px;border-radius:13px;border:1px solid var(--line);
+    background:#fff;padding:0 42px 0 39px;font-size:16px;color:var(--text);
+    outline:none;box-shadow:var(--shadow);transition:box-shadow .15s,border-color .15s;
+    -webkit-appearance:none;appearance:none;
+  }
+  #search::-webkit-search-cancel-button{display:none;}
+  #search::placeholder{color:#a3aab5;}
+  #search:focus{border-color:#bfd3fd;box-shadow:0 0 0 4px rgba(37,99,235,.10);}
+  .clear{
+    position:absolute;right:8px;width:30px;height:30px;padding:0;border:0;border-radius:50%;
+    background:#eceef3;color:#6b7280;display:flex;align-items:center;justify-content:center;
+  }
+  .clear:active{background:#e1e4ea;}
+
+  /* 列表 */
+  main{max-width:640px;margin:0 auto;padding:2px 16px calc(20px + env(safe-area-inset-bottom,0px));}
+  .group{margin-top:18px;}
+  .group-head{display:flex;align-items:center;gap:8px;padding:0 2px 8px;}
+  .group-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;}
+  .group[data-region="gd"] .group-dot{background:#10b981;}
+  .group[data-region="other"] .group-dot{background:#8b5cf6;}
+  .group-title{font-size:13px;font-weight:600;color:#5b6472;letter-spacing:.02em;}
+  .gcount{
+    font-size:11px;color:#98a0ac;background:#e9ebf0;padding:1px 7px;border-radius:999px;
+    font-variant-numeric:tabular-nums;
+  }
+  .cards{display:flex;flex-direction:column;gap:8px;}
+
+  .contact{
+    display:flex;gap:10px;align-items:stretch;
+    background:var(--card);border:1px solid rgba(17,24,39,.055);
+    border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);
+  }
+  .main{flex:1;min-width:0;}
+  .name-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .cname{font-size:16px;font-weight:650;letter-spacing:-.005em;}
+  .ctitle{
+    font-size:11px;color:#5b6472;background:#f0f2f6;border-radius:6px;padding:2px 6px;
+    white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+  }
+  .ccompany{
+    font-size:13.5px;color:var(--sub);margin-top:2px;font-weight:500;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .cjob{
+    font-size:12.5px;color:#7b8494;margin-top:2px;overflow:hidden;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  }
+  .cloc{
+    display:flex;align-items:center;gap:4px;font-size:12px;color:#98a0ac;margin-top:5px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .cloc svg{width:12px;height:12px;flex:none;}
+  .tel{
+    display:inline-flex;align-items:center;gap:6px;margin-top:9px;
+    min-height:38px;padding:7px 12px;border-radius:10px;
+    background:var(--accent-bg);color:var(--accent);text-decoration:none;
+    font-size:15px;font-weight:650;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+    border:1px solid var(--accent-line);
+  }
+  .tel:active{background:#e2ecff;}
+  .tel svg{width:15px;height:15px;flex:none;}
+
+  .note-btn{
+    flex:0 0 60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    padding:6px 0;border-radius:12px;border:1px dashed #d9dde5;background:#fafbfc;
+    color:#98a0ac;font-size:11px;font-family:inherit;cursor:pointer;
+  }
+  .note-btn svg{width:17px;height:17px;}
+  .note-btn:active{background:#f1f3f7;}
+  .note-btn.has-note{border:1px solid var(--note-line);background:var(--note-bg);color:var(--note);}
+  .note-preview{
+    margin-top:8px;padding:7px 9px;border-radius:9px;background:var(--note-bg);
+    border-left:3px solid var(--note-line);color:#8a5a12;font-size:12.5px;line-height:1.45;
+    white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+
+  footer{
+    max-width:640px;margin:0 auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom,0px));
+    text-align:center;font-size:11.5px;color:#a0a7b3;line-height:1.7;
+  }
+
+  .empty{
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    padding:64px 24px;color:#98a0ac;font-size:14px;text-align:center;
+  }
+  .empty svg{width:34px;height:34px;color:#c3c8d1;}
+  .empty button{
+    min-height:40px;padding:0 18px;border-radius:10px;border:1px solid var(--line);
+    background:#fff;font-size:14px;color:#4b5563;font-family:inherit;
+  }
+
+  /* 备注编辑面板 */
+  .overlay{
+    position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.45);
+    display:flex;align-items:flex-end;justify-content:center;
+    opacity:0;transition:opacity .2s;
+  }
+  .overlay.show{opacity:1;}
+  .sheet{
+    width:100%;max-width:600px;background:#fff;border-radius:20px 20px 0 0;
+    padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));
+    transform:translateY(18px);transition:transform .22s cubic-bezier(.32,.72,0,1);
+    box-shadow:0 -8px 30px rgba(15,23,42,.18);
+  }
+  .overlay.show .sheet{transform:translateY(0);}
+  .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;}
+  .sheet-name{font-size:16px;font-weight:650;line-height:1.3;}
+  .sheet-sub{font-size:12px;color:#98a0ac;margin-top:3px;}
+  .x-btn{
+    width:34px;height:34px;flex:none;border:0;border-radius:50%;background:#f1f2f5;
+    color:#6b7280;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;
+    font-family:inherit;
+  }
+  textarea{
+    width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;
+    padding:12px;font-size:16px;line-height:1.5;font-family:inherit;color:var(--text);
+    background:#f9fafb;resize:vertical;outline:none;transition:border-color .15s,box-shadow .15s,background .15s;
+  }
+  textarea:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+  .hint{font-size:11px;color:#a0a7b3;margin-top:6px;}
+  .sheet-actions{display:flex;gap:10px;margin-top:14px;}
+  .btn{
+    flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;
+    font-size:15px;font-weight:600;font-family:inherit;color:var(--text);
+  }
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .btn.primary:active{background:#1d4fd7;}
+  .btn.danger{flex:0 0 96px;color:#dc2626;border-color:#f3d0d0;background:#fff7f7;}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));
+    transform:translateX(-50%) translateY(10px);
+    background:#111827;color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;
+    max-width:80vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  @media (min-width:760px){
+    .cards{display:grid;grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <div class="title-row">
+      <h1>BOSS直聘联系人</h1>
+      <span class="total" id="totalCount"></span>
+    </div>
+    <div class="search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="搜索姓名或公司" autocomplete="off" autocorrect="off" spellcheck="false">
+      <button class="clear" id="clearBtn" type="button" aria-label="清除搜索" hidden>&times;</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="list"></div>
+  <div class="empty" id="empty" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <div>没有找到匹配的联系人</div>
+    <button type="button" id="emptyClear">清除搜索</button>
+  </div>
+</main>
+
+<footer>
+  共 <span id="footCount"></span> 位联系人 · 备注仅保存在本机浏览器
+</footer>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="编辑备注">
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-name" id="sheetName"></div>
+        <div class="sheet-sub" id="sheetSub"></div>
+      </div>
+      <button class="x-btn" id="sheetClose" type="button" aria-label="关闭">&times;</button>
+    </div>
+    <textarea id="noteInput" maxlength="500" placeholder="输入备注，例如：已联系、约面试时间、薪资范围…"></textarea>
+    <div class="hint">备注只保存在当前浏览器的本地存储中，刷新后仍保留。</div>
+    <div class="sheet-actions">
+      <button class="btn danger" id="noteClear" type="button">清除</button>
+      <button class="btn primary" id="noteSave" type="button">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTACTS = [{"id": "18002117927-沙先生", "name": "沙先生", "company": "seeed", "title": "HR", "job": "普工/操作工", "loc": "深圳 宝安区 西乡", "phone": "18002117927", "region": "sz"}, {"id": "13172727750-杨女士", "name": "杨女士", "company": "伯恩光学", "title": "人事 HR", "job": "100%直招！免体检急招短期/长期工月入7K起", "loc": "深圳 坪山区 坪山", "phone": "13172727750", "region": "sz"}, {"id": "15920097580-曾礼奎", "name": "曾礼奎", "company": "埠丰电子", "title": "厂长助理", "job": "SMT带班工程师", "loc": "深圳 宝安区 福永", "phone": "15920097580", "region": "sz"}, {"id": "13392825782-张女士", "name": "张女士", "company": "东华智造", "title": "行政人事专员", "job": "smt操作员", "loc": "深圳 宝安区 西乡", "phone": "13392825782", "region": "sz"}, {"id": "13360973336-李艳", "name": "李艳", "company": "冠威尔", "title": "经理", "job": "SMT 品质主管", "loc": "深圳 宝安区 福永", "phone": "13360973336", "region": "sz"}, {"id": "18824324803-李女士", "name": "李女士", "company": "华洛电子", "title": "行政", "job": "SMT工程师", "loc": "深圳 宝安区 福永", "phone": "18824324803", "region": "sz"}, {"id": "13418701097-方端", "name": "方端", "company": "辉煌达人力资源", "title": "人才经纪人", "job": "包吃住厂内宿舍普通工衣满16即可", "loc": "深圳 宝安区 沙井", "phone": "13418701097", "region": "sz"}, {"id": "13600446267-李女士", "name": "李女士", "company": "捷创电子商务", "title": "人力主管", "job": "电子厂普工", "loc": "深圳 宝安区 沙井", "phone": "13600446267", "region": "sz"}, {"id": "13113846916-李女士", "name": "李女士", "company": "经纬星辉", "title": "人事行政专员", "job": "SMT跟线工程师", "loc": "深圳 宝安区 固戍", "phone": "13113846916", "region": "sz"}, {"id": "18898568514-阮女士", "name": "阮女士", "company": "康拓实业", "title": "人事行政部主管", "job": "SMT设备工程师", "loc": "深圳", "phone": "18898568514", "region": "sz"}, {"id": "15361863502-孙元盛", "name": "孙元盛", "company": "励骏光电", "title": "人事HRBP", "job": "NPI工艺工程师", "loc": "深圳 龙华区 观澜", "phone": "15361863502", "region": "sz"}, {"id": "18718571690-邓女士", "name": "邓女士", "company": "联达奇", "title": "人事", "job": "设备操作生产领班", "loc": "深圳 宝安区 石岩", "phone": "18718571690", "region": "sz"}, {"id": "15073569200-王瑶凤", "name": "王瑶凤", "company": "全球威科技", "title": "HR", "job": "SMT操作员", "loc": "深圳 宝安区 石岩", "phone": "15073569200", "region": "sz"}, {"id": "13760126331-张女士", "name": "张女士", "company": "瑞凌实业", "title": "人事", "job": "SMT操作员", "loc": "深圳 宝安区 福永", "phone": "13760126331", "region": "sz"}, {"id": "13928429901-季海霞", "name": "季海霞", "company": "深圳金宝通电子", "title": "招聘经理", "job": "SMT工艺技术员", "loc": "深圳 龙岗区 丹竹头", "phone": "13928429901", "region": "sz"}, {"id": "17623387470-柳女士", "name": "柳女士", "company": "深圳淜鼎科技有限公司", "title": "人事专员", "job": "急聘技术员（大专生专场）", "loc": "深圳 宝安区 松岗", "phone": "17623387470", "region": "sz"}, {"id": "18218715180-伍女士", "name": "伍女士", "company": "深圳深技", "title": "人力资源主管", "job": "me工程师", "loc": "深圳 宝安区 沙井", "phone": "18218715180", "region": "sz"}, {"id": "15986664236-匡红卫", "name": "匡红卫", "company": "深圳市安悦米电子科技", "title": "招聘者", "job": "PE工程师", "loc": "深圳 宝安区 西乡", "phone": "15986664236", "region": "sz"}, {"id": "15220232925-付光东", "name": "付光东", "company": "深圳市泓强精密电...", "title": "经理", "job": "普工/操作工", "loc": "深圳", "phone": "15220232925", "region": "sz"}, {"id": "18566220508-李女士", "name": "李女士", "company": "深圳市沛盛电子科技", "title": "人事行政专员", "job": "高级IE技术员", "loc": "深圳 宝安区 福永", "phone": "18566220508", "region": "sz"}, {"id": "18219031275-陈研妃", "name": "陈研妃", "company": "深圳市人和通人力资源", "title": "人才经纪人", "job": "smt操作员", "loc": "深圳 宝安区 沙井", "phone": "18219031275", "region": "sz"}, {"id": "18279958800-刘女士", "name": "刘女士", "company": "圣旭电子科技有限公司", "title": "HR", "job": "PCBA SMT业务员", "loc": "深圳 宝安区 石岩", "phone": "18279958800", "region": "sz"}, {"id": "13713934304-胡丕君", "name": "胡丕君", "company": "时凯", "title": "人事经理", "job": "SMT技术员", "loc": "深圳 宝安区 福永", "phone": "13713934304", "region": "sz"}, {"id": "17727946123-郭女士", "name": "郭女士", "company": "思谋科技", "title": "招聘经理", "job": "工艺工程师 (MJ001105)", "loc": "深圳 宝安区 福永", "phone": "17727946123", "region": "sz"}, {"id": "13670270963-林琳", "name": "林琳", "company": "拓睿璞科技有限公司", "title": "行政管理", "job": "smt技术员", "loc": "深圳 宝安区 石岩", "phone": "13670270963", "region": "sz"}, {"id": "18124145964-杨女士", "name": "杨女士", "company": "腾腾高科", "title": "HR", "job": "SMT物料员", "loc": "深圳 宝安区 石岩", "phone": "18124145964", "region": "sz"}, {"id": "13686836005-董女士", "name": "董女士", "company": "旺利兴", "title": "行政人力主管", "job": "SMT技术员", "loc": "深圳 宝安区 沙井", "phone": "13686836005", "region": "sz"}, {"id": "18924675199-张先生", "name": "张先生", "company": "鑫泰晨科技", "title": "人事", "job": "FUJI技术员", "loc": "深圳 宝安区 沙井", "phone": "18924675199", "region": "sz"}, {"id": "19806658589-尚九红", "name": "尚九红", "company": "鑫西来科技", "title": "招聘经理", "job": "普工/操作工 独立岗位纯包吃住 到手6800+", "loc": "深圳 龙岗区 龙岗宝荷", "phone": "19806658589", "region": "sz"}, {"id": "18033401848-荣先生", "name": "荣先生", "company": "兴广正", "title": "总经理", "job": "smt贴片厂 操作员 物料员 QC品检", "loc": "深圳 宝安区 新安", "phone": "18033401848", "region": "sz"}, {"id": "17724643628-潘女士", "name": "潘女士", "company": "易可美科技", "title": "人事", "job": "热压工艺工程师", "loc": "深圳 宝安区 沙井", "phone": "17724643628", "region": "sz"}, {"id": "13530781231-李女士", "name": "李女士", "company": "昂牛创新", "title": "人资专员", "job": "工程技术员(A211626)", "loc": "惠州 惠阳区 秋长", "phone": "13530781231", "region": "gd"}, {"id": "13430796374-唐清", "name": "唐清", "company": "博创新", "title": "招聘者", "job": "SMT操作员", "loc": "东莞 黄江镇 梅塘田心", "phone": "13430796374", "region": "gd"}, {"id": "13829267252-彭女士", "name": "彭女士", "company": "东莞立讯精密工业", "title": "招聘专员", "job": "电子厂直招操作工", "loc": "东莞 清溪镇 香芒东路", "phone": "13829267252", "region": "gd"}, {"id": "13168975679-梁志军", "name": "梁志军", "company": "东莞市瑞祥精密", "title": "人力资源总监", "job": "普工/操作工", "loc": "东莞", "phone": "13168975679", "region": "gd"}, {"id": "18820329306-马女士", "name": "马女士", "company": "东莞以凡泰", "title": "人事", "job": "工艺工程师", "loc": "东莞", "phone": "18820329306", "region": "gd"}, {"id": "13750452653-郑女士", "name": "郑女士", "company": "国恒智能科技", "title": "人事招聘专员", "job": "SMT操作员【两班倒】", "loc": "惠州", "phone": "13750452653", "region": "gd"}, {"id": "15089257210-潘女士", "name": "潘女士", "company": "海格科技", "title": "招聘者", "job": "工艺工程师", "loc": "惠州", "phone": "15089257210", "region": "gd"}, {"id": "13272106621-尹素素", "name": "尹素素", "company": "航嘉", "title": "招聘主管", "job": "SMT程序员", "loc": "河源", "phone": "13272106621", "region": "gd"}, {"id": "18675269037-黄雪艳", "name": "黄雪艳", "company": "华通电脑(惠州)有公司", "title": "招聘专员", "job": "不限专业/大专专属岗/双轨培养/晋升快", "loc": "惠州 惠城区 仲恺", "phone": "18675269037", "region": "gd"}, {"id": "18948571461-吴先生", "name": "吴先生", "company": "华通精密有限公司", "title": "招聘专员", "job": "操作员非流水线/包吃住/免费体检/五险一金", "loc": "惠州", "phone": "18948571461", "region": "gd"}, {"id": "13059513703-李女士", "name": "李女士", "company": "华显光电(惠州)", "title": "HR", "job": "纯坐班+当天分宿舍，入职拎包住", "loc": "惠州 惠城区 仲恺", "phone": "13059513703", "region": "gd"}, {"id": "17329708880-刘女士", "name": "刘女士", "company": "惠州英迈智造科技", "title": "人事", "job": "维修员", "loc": "惠州", "phone": "17329708880", "region": "gd"}, {"id": "18125249360-方先生", "name": "方先生", "company": "剑芯科技", "title": "人事负责人", "job": "工艺技术员（PIE）| 智能锁工厂直招", "loc": "中山", "phone": "18125249360", "region": "gd"}, {"id": "13068206521-谢女士", "name": "谢女士", "company": "精研科技", "title": "HRBP", "job": "外观检验员", "loc": "惠州 惠城区 潼侨", "phone": "13068206521", "region": "gd"}, {"id": "13680826986-陈永艳", "name": "陈永艳", "company": "蓝原科技", "title": "人事行政经理", "job": "普工/操作工", "loc": "惠州", "phone": "13680826986", "region": "gd"}, {"id": "13434431630-黄女士", "name": "黄女士", "company": "朗达工业", "title": "人事专员", "job": "AOI工程师", "loc": "惠州 惠城区 仲恺", "phone": "13434431630", "region": "gd"}, {"id": "18925832603-王女士", "name": "王女士", "company": "七曜智造", "title": "人力行政经理", "job": "SMT操机员", "loc": "东莞 寮步镇 滨海湾新区", "phone": "18925832603", "region": "gd"}, {"id": "18927360388-吕志红", "name": "吕志红", "company": "融汇科技", "title": "人事经理", "job": "电子pe工程师", "loc": "惠州 博罗县 石湾", "phone": "18927360388", "region": "gd"}, {"id": "17335190102-柴女士", "name": "柴女士", "company": "软通动力", "title": "招聘者", "job": "pcba单板工艺+东莞异地招聘", "loc": "惠州 惠城区 仲恺", "phone": "17335190102", "region": "gd"}, {"id": "15151177202-张女士", "name": "张女士", "company": "润和软件", "title": "招聘者", "job": "单板工艺工程师", "loc": "东莞 大朗镇 水平广场", "phone": "15151177202", "region": "gd"}, {"id": "15207520714-张强", "name": "张强", "company": "施美克化工有限公司", "title": "HR", "job": "投料工", "loc": "惠州", "phone": "15207520714", "region": "gd"}, {"id": "13652589130-缪体英", "name": "缪体英", "company": "施奈仕实业有限公司", "title": "HRBP", "job": "IE工艺工程师", "loc": "东莞", "phone": "13652589130", "region": "gd"}, {"id": "13332941808-张彬", "name": "张彬", "company": "顺络电子", "title": "HRBP", "job": "工艺工程师/主管", "loc": "东莞", "phone": "13332941808", "region": "gd"}, {"id": "15992839925-黄女士", "name": "黄女士", "company": "微科光电", "title": "招聘专员", "job": "普工", "loc": "东莞 万江街道 水蛇涌", "phone": "15992839925", "region": "gd"}, {"id": "19530669232-喻鹏", "name": "喻鹏", "company": "欣旺达", "title": "招聘专员", "job": "普工/操作工", "loc": "惠州", "phone": "19530669232", "region": "gd"}, {"id": "15875503852-李丁", "name": "李丁", "company": "欣旺达能源科技", "title": "招聘HR", "job": "普工招聘", "loc": "惠州", "phone": "15875503852", "region": "gd"}, {"id": "13928328182-朱慧丽", "name": "朱慧丽", "company": "信华精机有限公司", "title": "人事副经理", "job": "smt技术员", "loc": "惠州", "phone": "13928328182", "region": "gd"}, {"id": "19098739425-唐孜", "name": "唐孜", "company": "云久鸿", "title": "人才经纪人", "job": "惠州惠城【包吃住+公寓宿舍】月7K", "loc": "惠州 惠城区 仲恺", "phone": "19098739425", "region": "gd"}, {"id": "19310687134-黄霞妃", "name": "黄霞妃", "company": "中山市木林森光电科技", "title": "人事专员", "job": "灯条工艺工程师", "loc": "中山 小榄镇 泰丰", "phone": "19310687134", "region": "gd"}, {"id": "15974255988-黎杰明", "name": "黎杰明", "company": "助人就业", "title": "人才经纪人", "job": "上市公司直招技术员无需经验7500+，包吃住", "loc": "惠州 惠阳区 淡水", "phone": "15974255988", "region": "gd"}, {"id": "15357819520-汪女士", "name": "汪女士", "company": "安庆威灵汽车部件", "title": "招聘专员", "job": "加工中心工艺员", "loc": "安庆", "phone": "15357819520", "region": "other"}, {"id": "17868913080-俞女士", "name": "俞女士", "company": "华美兴泰HAME", "title": "HRBP", "job": "SMT工程师", "loc": "湘西土家族苗族自治州", "phone": "17868913080", "region": "other"}, {"id": "15968635036-陆蹦", "name": "陆蹦", "company": "乐利电子", "title": "人力总监", "job": "smt程序员", "loc": "台州 温岭市 九龙", "phone": "15968635036", "region": "other"}, {"id": "18903748860-王亚楠", "name": "王亚楠", "company": "联桥科技有限公司", "title": "人事行政经理", "job": "SMT设备工程师", "loc": "许昌 建安区 文峰北路", "phone": "18903748860", "region": "other"}, {"id": "18368883967-李倩梅", "name": "李倩梅", "company": "宁波星昊汽车电子科技", "title": "招聘者", "job": "品质主管（PCBA）", "loc": "宁波 海曙区 集士港", "phone": "18368883967", "region": "other"}, {"id": "15370335381-张磊", "name": "张磊", "company": "润芯微", "title": "高级招聘HR", "job": "NPI工程师", "loc": "湖州 南浔区 东迁", "phone": "15370335381", "region": "other"}, {"id": "18551470708-罗雪莲", "name": "罗雪莲", "company": "厦门天马", "title": "经理", "job": "CIM机械手设备维修", "loc": "厦门 翔安区 马巷", "phone": "18551470708", "region": "other"}, {"id": "18344702680-孙平安", "name": "孙平安", "company": "势航网络", "title": "人事", "job": "DIP设备工程师", "loc": "南通", "phone": "18344702680", "region": "other"}, {"id": "17319308643-梁好运", "name": "梁好运", "company": "舜宇集团", "title": "高级人事专员", "job": "电子厂普工 包吃住 当天安排宿舍", "loc": "宁波", "phone": "17319308643", "region": "other"}, {"id": "15711582495-叶子萍", "name": "叶子萍", "company": "天马微电子", "title": "HR招聘经理", "job": "机修工", "loc": "厦门 翔安区 马巷", "phone": "15711582495", "region": "other"}, {"id": "15998580265-孙女士", "name": "孙女士", "company": "丸旭电子", "title": "人事", "job": "AOI技术员", "loc": "上海 嘉定区 安亭", "phone": "15998580265", "region": "other"}, {"id": "18251998613-张女士", "name": "张女士", "company": "微创软件", "title": "HR", "job": "无源器件技术员", "loc": "武汉 洪山区 关山", "phone": "18251998613", "region": "other"}, {"id": "13587603620-陈女士", "name": "陈女士", "company": "温州科丰", "title": "人资主管", "job": "工艺工程师", "loc": "温州", "phone": "13587603620", "region": "other"}, {"id": "18671214493-杨女士", "name": "杨女士", "company": "壹柒文化", "title": "招聘者", "job": "工艺工程师", "loc": "孝感 孝南区 乾坤大道", "phone": "18671214493", "region": "other"}, {"id": "13122712401-段先生", "name": "段先生", "company": "猿铁电子", "title": "人力资源部经理", "job": "NPI工程师", "loc": "上海 嘉定区 马陆", "phone": "13122712401", "region": "other"}, {"id": "19021794451-唐胜男", "name": "唐胜男", "company": "长沙睿拓智能科技", "title": "人事经理", "job": "pe工程师", "loc": "益阳 赫山区 团圆路", "phone": "19021794451", "region": "other"}, {"id": "17348622011-周女士", "name": "周女士", "company": "浙江力高动力", "title": "人力招聘专员", "job": "aoi技术员", "loc": "湖州 吴兴区 凤凰", "phone": "17348622011", "region": "other"}, {"id": "13251964032-张瑜", "name": "张瑜", "company": "浙江龙讯集团有限公司", "title": "人事主管", "job": "smt熟练工", "loc": "宁波 鄞州区 姜山", "phone": "13251964032", "region": "other"}, {"id": "15893199371-于女士", "name": "于女士", "company": "浙江同瑞达电子", "title": "人事前台", "job": "dip插件工程师", "loc": "嘉兴 嘉善县 罗星", "phone": "15893199371", "region": "other"}, {"id": "15358435605-王先生", "name": "王先生", "company": "智汇集团", "title": "人才经纪人", "job": "急招高级SMT技术员/包吃住/缴纳五险10K+", "loc": "嘉兴 海盐县 西塘桥", "phone": "15358435605", "region": "other"}];
+const NOTE_PREFIX = 'boss_contact_note_v1_';
+const GROUP_DEFS = [
+  { region: 'sz',    title: '深圳' },
+  { region: 'gd',    title: '广东省内其他城市' },
+  { region: 'other', title: '其他省份' }
+];
+
+const ICONS = {
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>'
+};
+
+const listEl = document.getElementById('list');
+const searchEl = document.getElementById('search');
+const clearBtn = document.getElementById('clearBtn');
+const emptyEl = document.getElementById('empty');
+const emptyClear = document.getElementById('emptyClear');
+const totalCount = document.getElementById('totalCount');
+const footCount = document.getElementById('footCount');
+const overlay = document.getElementById('overlay');
+const sheetName = document.getElementById('sheetName');
+const sheetSub = document.getElementById('sheetSub');
+const noteInput = document.getElementById('noteInput');
+const noteSave = document.getElementById('noteSave');
+const noteClear = document.getElementById('noteClear');
+const sheetClose = document.getElementById('sheetClose');
+const toastEl = document.getElementById('toast');
+const cardEls = {};
+
+let editing = null;
+let toastTimer = 0;
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+}
+
+function fmtPhone(p) {
+  const d = String(p || '').replace(/\D/g, '');
+  return d.length === 11 ? d.slice(0, 3) + ' ' + d.slice(3, 7) + ' ' + d.slice(7) : p;
+}
+
+function getNote(id) {
+  try { return localStorage.getItem(NOTE_PREFIX + id) || ''; } catch (e) { return ''; }
+}
+function setNote(id, v) {
+  try {
+    if (v) localStorage.setItem(NOTE_PREFIX + id, v);
+    else localStorage.removeItem(NOTE_PREFIX + id);
+    return true;
+  } catch (e) { return false; }
+}
+
+function updateNoteUI(c) {
+  const el = cardEls[c.id];
+  if (!el) return;
+  const note = getNote(c.id);
+  const btn = el.querySelector('.note-btn');
+  const prev = el.querySelector('.note-preview');
+  if (note) {
+    btn.classList.add('has-note');
+    prev.hidden = false;
+    prev.textContent = note;
+  } else {
+    btn.classList.remove('has-note');
+    prev.hidden = true;
+    prev.textContent = '';
+  }
+}
+
+function buildCard(c) {
+  const card = document.createElement('div');
+  card.className = 'contact';
+  card.dataset.search = (c.name + ' ' + c.company).toLowerCase();
+  card.innerHTML =
+    '<div class="main">' +
+      '<div class="name-row"><span class="cname">' + esc(c.name) + '</span>' +
+        (c.title ? '<span class="ctitle">' + esc(c.title) + '</span>' : '') +
+      '</div>' +
+      '<div class="ccompany">' + esc(c.company) + '</div>' +
+      (c.job ? '<div class="cjob">' + esc(c.job) + '</div>' : '') +
+      (c.loc ? '<div class="cloc">' + ICONS.pin + '<span>' + esc(c.loc) + '</span></div>' : '') +
+      '<a class="tel" href="tel:' + esc(String(c.phone).replace(/\D/g, '')) + '">' + ICONS.phone +
+        '<span>' + esc(fmtPhone(c.phone)) + '</span></a>' +
+      '<div class="note-preview" hidden></div>' +
+    '</div>' +
+    '<button class="note-btn" type="button" aria-label="编辑备注">' + ICONS.pen + '<span>备注</span></button>';
+
+  card.querySelector('.note-btn').addEventListener('click', () => openNote(c));
+  card.querySelector('.note-preview').addEventListener('click', () => openNote(c));
+  cardEls[c.id] = card;
+  updateNoteUI(c);
+  return card;
+}
+
+function render() {
+  GROUP_DEFS.forEach(g => {
+    const items = CONTACTS.filter(c => c.region === g.region);
+    if (!items.length) return;
+    const section = document.createElement('section');
+    section.className = 'group';
+    section.dataset.region = g.region;
+    section.innerHTML =
+      '<div class="group-head"><span class="group-dot"></span>' +
+        '<span class="group-title">' + g.title + '</span>' +
+        '<span class="gcount">' + items.length + '</span></div>' +
+      '<div class="cards"></div>';
+    const wrap = section.querySelector('.cards');
+    items.forEach(c => wrap.appendChild(buildCard(c)));
+    listEl.appendChild(section);
+  });
+  totalCount.textContent = CONTACTS.length + ' 人';
+  footCount.textContent = CONTACTS.length;
+}
+
+function applyFilter() {
+  const q = searchEl.value.trim().toLowerCase();
+  clearBtn.hidden = !q;
+  let any = false;
+  listEl.querySelectorAll('.group').forEach(section => {
+    let n = 0;
+    section.querySelectorAll('.contact').forEach(card => {
+      const show = !q || card.dataset.search.indexOf(q) !== -1;
+      card.hidden = !show;
+      if (show) n++;
+    });
+    section.hidden = n === 0;
+    section.querySelector('.gcount').textContent = n;
+    if (n) any = true;
+  });
+  emptyEl.hidden = any;
+}
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1600);
+}
+
+function openNote(c) {
+  editing = c;
+  noteInput.value = getNote(c.id);
+  sheetName.textContent = c.name + (c.company ? ' · ' + c.company : '');
+  sheetSub.textContent = [c.title, c.loc].filter(Boolean).join(' · ');
+  overlay.hidden = false;
+  requestAnimationFrame(() => overlay.classList.add('show'));
+  document.body.classList.add('lock');
+  setTimeout(() => {
+    try { noteInput.focus({ preventScroll: true }); } catch (e) { noteInput.focus(); }
+  }, 60);
+}
+
+function saveNote() {
+  if (!editing) return;
+  const c = editing;
+  const v = noteInput.value.trim();
+  const ok = setNote(c.id, v);
+  updateNoteUI(c);
+  if (!ok) toast('保存失败：浏览器限制了本地存储');
+  else toast(v ? '备注已保存' : '备注已清除');
+}
+
+function closeSheet(save) {
+  if (save) saveNote();
+  overlay.classList.remove('show');
+  document.body.classList.remove('lock');
+  editing = null;
+  setTimeout(() => { overlay.hidden = true; }, 200);
+}
+
+searchEl.addEventListener('input', applyFilter);
+clearBtn.addEventListener('click', () => {
+  searchEl.value = '';
+  applyFilter();
+  searchEl.focus();
+});
+emptyClear.addEventListener('click', () => {
+  searchEl.value = '';
+  applyFilter();
+});
+noteSave.addEventListener('click', () => closeSheet(true));
+sheetClose.addEventListener('click', () => closeSheet(true));
+noteClear.addEventListener('click', () => {
+  noteInput.value = '';
+  closeSheet(true);
+});
+overlay.addEventListener('click', e => {
+  if (e.target === overlay) closeSheet(true);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && editing) closeSheet(true);
+});
+
+render();
+applyFilter();
+</script>
+</body>
+</html>
