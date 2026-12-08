@@ -58,6 +58,21 @@
   }
   .clear:active{background:#e1e4ea;}
 
+  /* 同步状态条 */
+  .syncbar{
+    display:flex;align-items:center;gap:7px;margin-top:9px;
+    font-size:11.5px;color:#7b8494;line-height:1.3;
+  }
+  .sync-dot{width:6px;height:6px;border-radius:50%;background:#10b981;flex:none;}
+  .syncbar[data-state="readonly"] .sync-dot{background:#f59e0b;}
+  .syncbar[data-state="error"] .sync-dot, .syncbar[data-state="dirty"] .sync-dot{background:#dc2626;}
+  .sync-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .sync-btn{
+    flex:none;margin-left:auto;border:1px solid var(--line);background:#fff;color:#4b5563;
+    font-size:11.5px;font-family:inherit;padding:4px 10px;border-radius:999px;min-height:26px;
+  }
+  .sync-btn:active{background:#f1f3f7;}
+
   /* 列表 */
   main{max-width:640px;margin:0 auto;padding:2px 16px calc(20px + env(safe-area-inset-bottom,0px));}
   .group{margin-top:18px;}
@@ -137,7 +152,7 @@
     background:#fff;font-size:14px;color:#4b5563;font-family:inherit;
   }
 
-  /* 备注编辑面板 */
+  /* 底部面板 */
   .overlay{
     position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.45);
     display:flex;align-items:flex-end;justify-content:center;
@@ -149,6 +164,7 @@
     padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));
     transform:translateY(18px);transition:transform .22s cubic-bezier(.32,.72,0,1);
     box-shadow:0 -8px 30px rgba(15,23,42,.18);
+    max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;
   }
   .overlay.show .sheet{transform:translateY(0);}
   .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;}
@@ -165,7 +181,8 @@
     background:#f9fafb;resize:vertical;outline:none;transition:border-color .15s,box-shadow .15s,background .15s;
   }
   textarea:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.12);}
-  .hint{font-size:11px;color:#a0a7b3;margin-top:6px;}
+  textarea[readonly]{background:#f3f4f7;color:#6b7280;}
+  .hint{font-size:11px;color:#a0a7b3;margin-top:6px;line-height:1.5;}
   .sheet-actions{display:flex;gap:10px;margin-top:14px;}
   .btn{
     flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;
@@ -174,6 +191,23 @@
   .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
   .btn.primary:active{background:#1d4fd7;}
   .btn.danger{flex:0 0 96px;color:#dc2626;border-color:#f3d0d0;background:#fff7f7;}
+  .btn.small{min-height:38px;font-size:13px;font-weight:600;padding:0 12px;}
+
+  /* 设置表单 */
+  .field{margin-top:10px;}
+  .field label{display:block;font-size:12px;color:#6b7280;margin-bottom:5px;font-weight:500;}
+  .field input{
+    width:100%;height:44px;border:1px solid var(--line);border-radius:11px;background:#f9fafb;
+    padding:0 12px;font-size:16px;font-family:inherit;color:var(--text);outline:none;
+    -webkit-appearance:none;appearance:none;
+  }
+  .field input:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+  .settings-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .settings-actions .btn{flex:1 1 44%;min-height:42px;font-size:14px;}
+  .status-line{font-size:12px;color:#6b7280;margin-top:12px;line-height:1.5;}
+  .status-line.err{color:#b91c1c;}
+  .status-line.ok{color:#047857;}
+  .kbd{background:#f1f3f7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:11px;color:#4b5563;}
 
   .toast{
     position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));
@@ -228,6 +262,11 @@
       <input id="search" type="search" placeholder="搜索公司或 HR 姓名" autocomplete="off" autocorrect="off" spellcheck="false">
       <button class="clear" id="clearBtn" type="button" aria-label="清除搜索" hidden>&times;</button>
     </div>
+    <div class="syncbar" id="syncBar" data-state="readonly">
+      <span class="sync-dot"></span>
+      <span class="sync-text" id="syncText">正在连接仓库…</span>
+      <button class="sync-btn" id="syncBtn" type="button">同步设置</button>
+    </div>
   </div>
 </header>
 
@@ -238,10 +277,15 @@
     <div>没有找到匹配的公司</div>
     <button type="button" id="emptyClear">清除搜索</button>
   </div>
+  <div class="empty" id="loadError" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+    <div id="loadErrorText">数据加载失败</div>
+    <button type="button" id="loadRetry">重新加载</button>
+  </div>
 </main>
 
 <footer>
-  共 <span id="footCount"></span> 家公司 · 备注仅保存在本机浏览器
+  共 <span id="footCount">0</span> 家公司 · 数据与备注存于 GitHub 仓库 <span id="repoLabel">boss-contacts</span> 的 data.json，手机和电脑共用同一份
 </footer>
 
 <div class="overlay" id="overlay" hidden>
@@ -254,7 +298,7 @@
       <button class="x-btn" id="sheetClose" type="button" aria-label="关闭">&times;</button>
     </div>
     <textarea id="noteInput" maxlength="500" placeholder="输入备注，例如：已联系、约面试时间、薪资范围…"></textarea>
-    <div class="hint">备注只保存在当前浏览器的本地存储中，刷新后仍保留。</div>
+    <div class="hint" id="noteHint">备注保存在 GitHub 仓库，填写同步 Token 后可修改，手机和电脑看到同一份。</div>
     <div class="sheet-actions">
       <button class="btn danger" id="noteClear" type="button">清除</button>
       <button class="btn primary" id="noteSave" type="button">保存</button>
@@ -262,11 +306,53 @@
   </div>
 </div>
 
+<div class="overlay" id="settingsOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="同步设置">
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-name">同步设置</div>
+        <div class="sheet-sub">仓库即数据库：根目录 data.json</div>
+      </div>
+      <button class="x-btn" id="settingsClose" type="button" aria-label="关闭">&times;</button>
+    </div>
+    <div class="hint" style="margin-top:0">
+      数据保存在仓库根目录的 <span class="kbd">data.json</span>。Token 只存在这台设备的浏览器 localStorage，不会写进页面或仓库。
+      公开仓库意味着能访问仓库的人都能看到这些联系方式。
+    </div>
+    <div class="field">
+      <label for="ghOwner">GitHub 用户名</label>
+      <input id="ghOwner" value="liulian1993" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="ghRepo">仓库名</label>
+      <input id="ghRepo" value="boss-contacts" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="ghBranch">分支</label>
+      <input id="ghBranch" value="main" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="ghToken">Fine-grained Token（仅本机保存）</label>
+      <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+    </div>
+    <div class="status-line" id="settingsStatus">未填写 Token 时为只读模式，只能查看。</div>
+    <div class="settings-actions">
+      <button class="btn primary" id="ghSave" type="button">保存并连接</button>
+      <button class="btn" id="ghPull" type="button">从仓库拉取</button>
+      <button class="btn" id="ghPush" type="button">上传本地数据</button>
+      <button class="btn danger" id="ghClear" type="button">清除 Token</button>
+    </div>
+    <div class="hint">
+      首次使用：填 Token → 保存并连接。之后每次改备注约 1 秒后自动写入仓库（commit 带时间戳）。
+      手机和电脑各自填一次同样信息即可共用数据。
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-const CONTACTS = [{"id":"18002117927-沙先生","name":"沙先生","company":"seeed","title":"HR","job":"普工/操作工","loc":"深圳 宝安区 西乡","phone":"18002117927","region":"sz","companyPhone":"0755-86095676","companyPhoneSource":"企查查"},{"id":"13172727750-杨女士","name":"杨女士","company":"伯恩光学","title":"人事 HR","job":"100%直招！免体检急招短期/长期工月入7K起","loc":"深圳 坪山区 坪山","phone":"13172727750","region":"sz","companyPhone":"0755-28663399","companyPhoneSource":"企查查"},{"id":"15920097580-曾礼奎","name":"曾礼奎","company":"埠丰电子","title":"厂长助理","job":"SMT带班工程师","loc":"深圳 宝安区 福永","phone":"15920097580","region":"sz","companyPhone":"13418467693","companyPhoneSource":"企查查"},{"id":"13392825782-张女士","name":"张女士","company":"东华智造","title":"行政人事专员","job":"smt操作员","loc":"深圳 宝安区 西乡","phone":"13392825782","region":"sz","companyPhone":"13828864673","companyPhoneSource":"企查查"},{"id":"13360973336-李艳","name":"李艳","company":"冠威尔","title":"经理","job":"SMT 品质主管","loc":"深圳 宝安区 福永","phone":"13360973336","region":"sz","companyPhone":"17309151103","companyPhoneSource":"企查查"},{"id":"18824324803-李女士","name":"李女士","company":"华洛电子","title":"行政","job":"SMT工程师","loc":"深圳 宝安区 福永","phone":"18824324803","region":"sz","companyPhone":"15710817587","companyPhoneSource":"企查查"},{"id":"13418701097-方端","name":"方端","company":"辉煌达人力资源","title":"人才经纪人","job":"包吃住厂内宿舍普通工衣满16即可","loc":"深圳 宝安区 沙井","phone":"13418701097","region":"sz","companyPhone":"13632982518","companyPhoneSource":"企查查"},{"id":"13600446267-李女士","name":"李女士","company":"捷创电子商务","title":"人力主管","job":"电子厂普工","loc":"深圳 宝安区 沙井","phone":"13600446267","region":"sz","companyPhone":"400-8810-820","companyPhoneSource":"公司官网"},{"id":"13113846916-李女士","name":"李女士","company":"经纬星辉","title":"人事行政专员","job":"SMT跟线工程师","loc":"深圳 宝安区 固戍","phone":"13113846916","region":"sz","companyPhone":"13590191336","companyPhoneSource":"企查查"},{"id":"18898568514-阮女士","name":"阮女士","company":"康拓实业","title":"人事行政部主管","job":"SMT设备工程师","loc":"深圳","phone":"18898568514","region":"sz","companyPhone":"17727910854","companyPhoneSource":"企查查"},{"id":"15361863502-孙元盛","name":"孙元盛","company":"励骏光电","title":"人事HRBP","job":"NPI工艺工程师","loc":"深圳 龙华区 观澜","phone":"15361863502","region":"sz","companyPhone":"13715369900","companyPhoneSource":"企查查"},{"id":"18718571690-邓女士","name":"邓女士","company":"联达奇","title":"人事","job":"设备操作生产领班","loc":"深圳 宝安区 石岩","phone":"18718571690","region":"sz","companyPhone":"18620376193","companyPhoneSource":"企查查"},{"id":"15073569200-王瑶凤","name":"王瑶凤","company":"全球威科技","title":"HR","job":"SMT操作员","loc":"深圳 宝安区 石岩","phone":"15073569200","region":"sz","companyPhone":"18038039995","companyPhoneSource":"企查查"},{"id":"13760126331-张女士","name":"张女士","company":"瑞凌实业","title":"人事","job":"SMT操作员","loc":"深圳 宝安区 福永","phone":"13760126331","region":"sz","companyPhone":"0755-27345888","companyPhoneSource":"企查查"},{"id":"13928429901-季海霞","name":"季海霞","company":"深圳金宝通电子","title":"招聘经理","job":"SMT工艺技术员","loc":"深圳 龙岗区 丹竹头","phone":"13928429901","region":"sz","companyPhone":"0755-84736036","companyPhoneSource":"企查查"},{"id":"17623387470-柳女士","name":"柳女士","company":"深圳淜鼎科技有限公司","title":"人事专员","job":"急聘技术员（大专生专场）","loc":"深圳 宝安区 松岗","phone":"17623387470","region":"sz"},{"id":"18218715180-伍女士","name":"伍女士","company":"深圳深技","title":"人力资源主管","job":"me工程师","loc":"深圳 宝安区 沙井","phone":"18218715180","region":"sz","companyPhone":"0755-66878986","companyPhoneSource":"企查查"},{"id":"15986664236-匡红卫","name":"匡红卫","company":"深圳市安悦米电子科技","title":"招聘者","job":"PE工程师","loc":"深圳 宝安区 西乡","phone":"15986664236","region":"sz"},{"id":"15220232925-付光东","name":"付光东","company":"深圳市泓强精密电子有限公司","title":"经理","job":"普工/操作工","loc":"深圳","phone":"15220232925","region":"sz","companyPhone":"15220232925","companyPhoneSource":"企查查"},{"id":"18566220508-李女士","name":"李女士","company":"深圳市沛盛电子科技","title":"人事行政专员","job":"高级IE技术员","loc":"深圳 宝安区 福永","phone":"18566220508","region":"sz","companyPhone":"0755-27212069","companyPhoneSource":"企查查"},{"id":"18219031275-陈研妃","name":"陈研妃","company":"深圳市人和通人力资源","title":"人才经纪人","job":"smt操作员","loc":"深圳 宝安区 沙井","phone":"18219031275","region":"sz","companyPhone":"13689510911","companyPhoneSource":"企查查"},{"id":"18279958800-刘女士","name":"刘女士","company":"圣旭电子科技有限公司","title":"HR","job":"PCBA SMT业务员","loc":"深圳 宝安区 石岩","phone":"18279958800","region":"sz","companyPhone":"0755-26686106","companyPhoneSource":"企查查"},{"id":"13713934304-胡丕君","name":"胡丕君","company":"时凯","title":"人事经理","job":"SMT技术员","loc":"深圳 宝安区 福永","phone":"13713934304","region":"sz","companyPhone":"0755-27850692","companyPhoneSource":"企查查"},{"id":"17727946123-郭女士","name":"郭女士","company":"思谋科技","title":"招聘经理","job":"工艺工程师 (MJ001105)","loc":"深圳 宝安区 福永","phone":"17727946123","region":"sz","companyPhone":"0755-86545740","companyPhoneSource":"企查查"},{"id":"13670270963-林琳","name":"林琳","company":"拓睿璞科技有限公司","title":"行政管理","job":"smt技术员","loc":"深圳 宝安区 石岩","phone":"13670270963","region":"sz","companyPhone":"0755-29003003","companyPhoneSource":"企查查"},{"id":"18124145964-杨女士","name":"杨女士","company":"腾腾高科","title":"HR","job":"SMT物料员","loc":"深圳 宝安区 石岩","phone":"18124145964","region":"sz","companyPhone":"18127046983","companyPhoneSource":"企查查"},{"id":"13686836005-董女士","name":"董女士","company":"旺利兴","title":"行政人力主管","job":"SMT技术员","loc":"深圳 宝安区 沙井","phone":"13686836005","region":"sz","companyPhone":"18818776783","companyPhoneSource":"企查查"},{"id":"18924675199-张先生","name":"张先生","company":"鑫泰晨科技","title":"人事","job":"FUJI技术员","loc":"深圳 宝安区 沙井","phone":"18924675199","region":"sz","companyPhone":"13684936367","companyPhoneSource":"企查查"},{"id":"19806658589-尚九红","name":"尚九红","company":"鑫西来科技","title":"招聘经理","job":"普工/操作工 独立岗位纯包吃住 到手6800+","loc":"深圳 龙岗区 龙岗宝荷","phone":"19806658589","region":"sz","companyPhone":"13713792677","companyPhoneSource":"企查查"},{"id":"18033401848-荣先生","name":"荣先生","company":"兴广正","title":"总经理","job":"smt贴片厂 操作员 物料员 QC品检","loc":"深圳 宝安区 新安","phone":"18033401848","region":"sz","companyPhone":"13428981258","companyPhoneSource":"企查查"},{"id":"17724643628-潘女士","name":"潘女士","company":"易可美科技","title":"人事","job":"热压工艺工程师","loc":"深圳 宝安区 沙井","phone":"17724643628","region":"sz","companyPhone":"18588428128","companyPhoneSource":"水滴信用"},{"id":"13530781231-李女士","name":"李女士","company":"昂牛创新","title":"人资专员","job":"工程技术员(A211626)","loc":"惠州 惠阳区 秋长","phone":"13530781231","region":"gd","companyPhone":"13725512527","companyPhoneSource":"企查查"},{"id":"13430796374-唐清","name":"唐清","company":"博创新","title":"招聘者","job":"SMT操作员","loc":"东莞 黄江镇 梅塘田心","phone":"13430796374","region":"gd","companyPhone":"17688731679","companyPhoneSource":"企查查"},{"id":"13829267252-彭女士","name":"彭女士","company":"东莞立讯精密工业","title":"招聘专员","job":"电子厂直招操作工","loc":"东莞 清溪镇 香芒东路","phone":"13829267252","region":"gd","companyPhone":"0769-38800888","companyPhoneSource":"企查查"},{"id":"13168975679-梁志军","name":"梁志军","company":"东莞市瑞祥精密","title":"人力资源总监","job":"普工/操作工","loc":"东莞","phone":"13168975679","region":"gd","companyPhone":"18819110573","companyPhoneSource":"公司官网"},{"id":"18820329306-马女士","name":"马女士","company":"东莞以凡泰","title":"人事","job":"工艺工程师","loc":"东莞","phone":"18820329306","region":"gd","companyPhone":"18682487229","companyPhoneSource":"企查查"},{"id":"13750452653-郑女士","name":"郑女士","company":"国恒智能科技","title":"人事招聘专员","job":"SMT操作员【两班倒】","loc":"惠州","phone":"13750452653","region":"gd","companyPhone":"13927306002","companyPhoneSource":"企查查"},{"id":"15089257210-潘女士","name":"潘女士","company":"海格科技","title":"招聘者","job":"工艺工程师","loc":"惠州","phone":"15089257210","region":"gd","companyPhone":"0752-5750098","companyPhoneSource":"企查查"},{"id":"13272106621-尹素素","name":"尹素素","company":"航嘉","title":"招聘主管","job":"SMT程序员","loc":"河源","phone":"13272106621","region":"gd","companyPhone":"0762-2285023","companyPhoneSource":"企查查"},{"id":"18675269037-黄雪艳","name":"黄雪艳","company":"华通电脑（惠州）有限公司","title":"招聘专员","job":"不限专业/大专专属岗/双轨培养/晋升快","loc":"惠州 惠城区 仲恺","phone":"18675269037","region":"gd","companyPhone":"0752-6301111","companyPhoneSource":"企查查"},{"id":"18948571461-吴先生","name":"吴先生","company":"华通精密有限公司","title":"招聘专员","job":"操作员非流水线/包吃住/免费体检/五险一金","loc":"惠州","phone":"18948571461","region":"gd","companyPhone":"0752-6300888","companyPhoneSource":"企查查"},{"id":"13059513703-李女士","name":"李女士","company":"华显光电(惠州)","title":"HR","job":"纯坐班+当天分宿舍，入职拎包住","loc":"惠州 惠城区 仲恺","phone":"13059513703","region":"gd","companyPhone":"0752-5898888","companyPhoneSource":"企查查"},{"id":"17329708880-刘女士","name":"刘女士","company":"惠州英迈智造科技","title":"人事","job":"维修员","loc":"惠州","phone":"17329708880","region":"gd","companyPhone":"15722908817","companyPhoneSource":"企查查"},{"id":"18125249360-方先生","name":"方先生","company":"剑芯科技","title":"人事负责人","job":"工艺技术员（PIE）| 智能锁工厂直招","loc":"中山","phone":"18125249360","region":"gd","companyPhone":"15018525532","companyPhoneSource":"企查查"},{"id":"13068206521-谢女士","name":"谢女士","company":"精研科技","title":"HRBP","job":"外观检验员","loc":"惠州 惠城区 潼侨","phone":"13068206521","region":"gd","companyPhone":"0752-3232666","companyPhoneSource":"企查查"},{"id":"13680826986-陈永艳","name":"陈永艳","company":"蓝原科技","title":"人事行政经理","job":"普工/操作工","loc":"惠州","phone":"13680826986","region":"gd","companyPhone":"19902528014","companyPhoneSource":"企查查"},{"id":"13434431630-黄女士","name":"黄女士","company":"朗达工业","title":"人事专员","job":"AOI工程师","loc":"惠州 惠城区 仲恺","phone":"13434431630","region":"gd","companyPhone":"13713539523","companyPhoneSource":"企查查"},{"id":"18925832603-王女士","name":"王女士","company":"七曜智造","title":"人力行政经理","job":"SMT操机员","loc":"东莞 寮步镇 滨海湾新区","phone":"18925832603","region":"gd","companyPhone":"0755-29433823","companyPhoneSource":"企查查"},{"id":"18927360388-吕志红","name":"吕志红","company":"融汇科技","title":"人事经理","job":"电子pe工程师","loc":"惠州 博罗县 石湾","phone":"18927360388","region":"gd","companyPhone":"13823526698","companyPhoneSource":"企查查"},{"id":"17335190102-柴女士","name":"柴女士","company":"软通动力","title":"招聘者","job":"pcba单板工艺+东莞异地招聘","loc":"惠州 惠城区 仲恺","phone":"17335190102","region":"gd","companyPhone":"010-58749000","companyPhoneSource":"企查查"},{"id":"15151177202-张女士","name":"张女士","company":"润和软件","title":"招聘者","job":"单板工艺工程师","loc":"东莞 大朗镇 水平广场","phone":"15151177202","region":"gd","companyPhone":"025-52668870","companyPhoneSource":"企查查"},{"id":"15207520714-张强","name":"张强","company":"施美克化工有限公司","title":"HR","job":"投料工","loc":"惠州","phone":"15207520714","region":"gd","companyPhone":"0752-3524532","companyPhoneSource":"企查查"},{"id":"13652589130-缪体英","name":"缪体英","company":"施奈仕实业有限公司","title":"HRBP","job":"IE工艺工程师","loc":"东莞","phone":"13652589130","region":"gd","companyPhone":"0769-81025555","companyPhoneSource":"企查查"},{"id":"13332941808-张彬","name":"张彬","company":"顺络电子","title":"HRBP","job":"工艺工程师/主管","loc":"东莞","phone":"13332941808","region":"gd","companyPhone":"0769-29837876","companyPhoneSource":"企查查"},{"id":"15992839925-黄女士","name":"黄女士","company":"微科光电","title":"招聘专员","job":"普工","loc":"东莞 万江街道 水蛇涌","phone":"15992839925","region":"gd","companyPhone":"0769-22268939","companyPhoneSource":"企查查"},{"id":"19530669232-喻鹏","name":"喻鹏","company":"欣旺达","title":"招聘专员","job":"普工/操作工","loc":"惠州","phone":"19530669232","region":"gd","companyPhone":"0755-29516888","companyPhoneSource":"企查查"},{"id":"15875503852-李丁","name":"李丁","company":"欣旺达能源科技","title":"招聘HR","job":"普工招聘","loc":"惠州","phone":"15875503852","region":"gd","companyPhone":"0755-22670380","companyPhoneSource":"企查查"},{"id":"13928328182-朱慧丽","name":"朱慧丽","company":"信华精机有限公司","title":"人事副经理","job":"smt技术员","loc":"惠州","phone":"13928328182","region":"gd","companyPhone":"0752-2602373","companyPhoneSource":"企查查"},{"id":"19098739425-唐孜","name":"唐孜","company":"云久鸿","title":"人才经纪人","job":"惠州惠城【包吃住+公寓宿舍】月7K","loc":"惠州 惠城区 仲恺","phone":"19098739425","region":"gd","companyPhone":"0755-23209701","companyPhoneSource":"公司官网"},{"id":"19310687134-黄霞妃","name":"黄霞妃","company":"中山市木林森光电科技","title":"人事专员","job":"灯条工艺工程师","loc":"中山 小榄镇 泰丰","phone":"19310687134","region":"gd","companyPhone":"0760-22186110","companyPhoneSource":"企查查"},{"id":"15974255988-黎杰明","name":"黎杰明","company":"助人就业","title":"人才经纪人","job":"上市公司直招技术员无需经验7500+，包吃住","loc":"惠州 惠阳区 淡水","phone":"15974255988","region":"gd"},{"id":"15357819520-汪女士","name":"汪女士","company":"安庆威灵汽车部件","title":"招聘专员","job":"加工中心工艺员","loc":"安庆","phone":"15357819520","region":"other","companyPhone":"0556-5177704","companyPhoneSource":"企查查"},{"id":"17868913080-俞女士","name":"俞女士","company":"华美兴泰HAME","title":"HRBP","job":"SMT工程师","loc":"湘西土家族苗族自治州","phone":"17868913080","region":"other","companyPhone":"0743-4222178","companyPhoneSource":"企查查"},{"id":"15968635036-陆蹦","name":"陆蹦","company":"乐利电子","title":"人力总监","job":"smt程序员","loc":"台州 温岭市 九龙","phone":"15968635036","region":"other","companyPhone":"0576-89687228","companyPhoneSource":"公司官网"},{"id":"18903748860-王亚楠","name":"王亚楠","company":"联桥科技有限公司","title":"人事行政经理","job":"SMT设备工程师","loc":"许昌 建安区 文峰北路","phone":"18903748860","region":"other","companyPhone":"17703749952","companyPhoneSource":"企查查"},{"id":"18368883967-李倩梅","name":"李倩梅","company":"宁波星昊汽车电子科技","title":"招聘者","job":"品质主管（PCBA）","loc":"宁波 海曙区 集士港","phone":"18368883967","region":"other","companyPhone":"0574-88510616","companyPhoneSource":"公司官网"},{"id":"15370335381-张磊","name":"张磊","company":"润芯微","title":"高级招聘HR","job":"NPI工程师","loc":"湖州 南浔区 东迁","phone":"15370335381","region":"other","companyPhone":"0521-83876386","companyPhoneSource":"企查查"},{"id":"18551470708-罗雪莲","name":"罗雪莲","company":"厦门天马","title":"经理","job":"CIM机械手设备维修","loc":"厦门 翔安区 马巷","phone":"18551470708","region":"other","companyPhone":"0592-3758888","companyPhoneSource":"企查查"},{"id":"18344702680-孙平安","name":"孙平安","company":"势航网络","title":"人事","job":"DIP设备工程师","loc":"南通","phone":"18344702680","region":"other","companyPhone":"0513-85550818","companyPhoneSource":"企查查"},{"id":"17319308643-梁好运","name":"梁好运","company":"舜宇集团","title":"高级人事专员","job":"电子厂普工 包吃住 当天安排宿舍","loc":"宁波","phone":"17319308643","region":"other","companyPhone":"0574-62538286","companyPhoneSource":"企查查"},{"id":"15711582495-叶子萍","name":"叶子萍","company":"天马微电子","title":"HR招聘经理","job":"机修工","loc":"厦门 翔安区 马巷","phone":"15711582495","region":"other","companyPhone":"0755-36351000","companyPhoneSource":"企查查"},{"id":"15998580265-孙女士","name":"孙女士","company":"丸旭电子","title":"人事","job":"AOI技术员","loc":"上海 嘉定区 安亭","phone":"15998580265","region":"other","companyPhone":"021-39596223","companyPhoneSource":"企查查"},{"id":"18251998613-张女士","name":"张女士","company":"微创软件","title":"HR","job":"无源器件技术员","loc":"武汉 洪山区 关山","phone":"18251998613","region":"other","companyPhone":"021-24086688","companyPhoneSource":"企查查"},{"id":"13587603620-陈女士","name":"陈女士","company":"温州科丰","title":"人资主管","job":"工艺工程师","loc":"温州","phone":"13587603620","region":"other","companyPhone":"0577-86355881","companyPhoneSource":"公司官网"},{"id":"18671214493-杨女士","name":"杨女士","company":"壹柒文化","title":"招聘者","job":"工艺工程师","loc":"孝感 孝南区 乾坤大道","phone":"18671214493","region":"other","companyPhone":"18672299661","companyPhoneSource":"企查查"},{"id":"13122712401-段先生","name":"段先生","company":"猿铁电子","title":"人力资源部经理","job":"NPI工程师","loc":"上海 嘉定区 马陆","phone":"13122712401","region":"other","companyPhone":"021-69112733","companyPhoneSource":"企查查"},{"id":"19021794451-唐胜男","name":"唐胜男","company":"长沙睿拓智能科技","title":"人事经理","job":"pe工程师","loc":"益阳 赫山区 团圆路","phone":"19021794451","region":"other","companyPhone":"13506556124","companyPhoneSource":"企查查"},{"id":"17348622011-周女士","name":"周女士","company":"浙江力高动力","title":"人力招聘专员","job":"aoi技术员","loc":"湖州 吴兴区 凤凰","phone":"17348622011","region":"other","companyPhone":"0551-66105555","companyPhoneSource":"企查查"},{"id":"13251964032-张瑜","name":"张瑜","company":"浙江龙讯集团有限公司","title":"人事主管","job":"smt熟练工","loc":"宁波 鄞州区 姜山","phone":"13251964032","region":"other","companyPhone":"0574-88196262","companyPhoneSource":"企查查"},{"id":"15893199371-于女士","name":"于女士","company":"浙江同瑞达电子","title":"人事前台","job":"dip插件工程师","loc":"嘉兴 嘉善县 罗星","phone":"15893199371","region":"other","companyPhone":"13650249993","companyPhoneSource":"水滴信用"},{"id":"15358435605-王先生","name":"王先生","company":"智汇集团","title":"人才经纪人","job":"急招高级SMT技术员/包吃住/缴纳五险10K+","loc":"嘉兴 海盐县 西塘桥","phone":"15358435605","region":"other","companyPhone":"0512-66618500","companyPhoneSource":"公司官网"}];
-const NOTE_PREFIX = 'boss_contact_note_v1_';
+/* ==================== 常量与工具 ==================== */
 const GROUP_DEFS = [
   { region: 'sz',    title: '深圳' },
   { region: 'gd',    title: '广东省内其他城市' },
@@ -280,104 +366,311 @@ const ICONS = {
   chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
 };
 
-const COMPANIES = [];
-(function groupCompanies() {
-  const byName = new Map();
-  CONTACTS.forEach(c => {
-    let co = byName.get(c.company);
-    if (!co) {
-      co = {
-        name: c.company,
-        region: c.region,
-        loc: c.loc || '',
-        companyPhone: '',
-        companyPhoneSource: '',
-        contacts: []
-      };
-      byName.set(c.company, co);
-      COMPANIES.push(co);
-    }
-    co.contacts.push(c);
-    if (!co.loc && c.loc) co.loc = c.loc;
-    if (!co.companyPhone && c.companyPhone) {
-      co.companyPhone = c.companyPhone;
-      co.companyPhoneSource = c.companyPhoneSource || '';
-    }
-  });
-})();
+const DEFAULT_CFG = { owner: 'liulian1993', repo: 'boss-contacts', branch: 'main' };
+const LS_CFG = 'boss_gh_cfg_v1';
+const LS_TOKEN = 'boss_gh_token_v1';
+const LS_PENDING = 'boss_notes_pending_v1';
 
-const listEl = document.getElementById('list');
-const searchEl = document.getElementById('search');
-const clearBtn = document.getElementById('clearBtn');
-const emptyEl = document.getElementById('empty');
-const emptyClear = document.getElementById('emptyClear');
-const totalCount = document.getElementById('totalCount');
-const footCount = document.getElementById('footCount');
-const overlay = document.getElementById('overlay');
-const sheetName = document.getElementById('sheetName');
-const sheetSub = document.getElementById('sheetSub');
-const noteInput = document.getElementById('noteInput');
-const noteSave = document.getElementById('noteSave');
-const toastEl = document.getElementById('toast');
+const state = {
+  companies: [],
+  loadError: ''
+};
 
-const cardEls = {};
-let editing = null;
-let toastTimer = null;
-
+function readLS(key, fallback) {
+  try {
+    const v = localStorage.getItem(key);
+    return v == null ? fallback : v;
+  } catch (e) { return fallback; }
+}
+function writeLS(key, value) {
+  try {
+    if (value == null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+    return true;
+  } catch (e) { return false; }
+}
+function nowStamp() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  const CHUNK = 0x8000;
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+  }
+  return btoa(bin);
+}
+function base64ToUtf8(b64) {
+  const raw = atob(String(b64 || '').replace(/\s/g, ''));
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  return new TextDecoder('utf-8').decode(bytes);
+}
 function esc(s) {
   return String(s).replace(/[&<>"']/g, m => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[m]));
 }
-
 function fmtPhone(p) {
   const s = String(p || '');
   return /^\d{11}$/.test(s) ? s.replace(/(\d{3})(\d{4})(\d{4})/, '$1 $2 $3') : s;
 }
-
 function telHref(phone) {
   return 'tel:' + String(phone || '').replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '');
 }
-
-function companyNoteKey(co) {
-  return NOTE_PREFIX + 'company:' + co.name;
+function normalizeCompanies(list) {
+  return list.map(co => {
+    const hrs = Array.isArray(co.hrs) ? co.hrs : (Array.isArray(co.contacts) ? co.contacts : []);
+    return {
+      name: String(co.name || ''),
+      region: ['sz', 'gd', 'other'].includes(co.region) ? co.region : 'other',
+      loc: String(co.loc || ''),
+      companyPhone: String(co.companyPhone || ''),
+      companyPhoneSource: String(co.companyPhoneSource || ''),
+      note: String(co.note || ''),
+      hrs: hrs.map(h => ({
+        id: String(h.id || ''),
+        name: String(h.name || ''),
+        title: String(h.title || ''),
+        job: String(h.job || ''),
+        phone: String(h.phone || '')
+      }))
+    };
+  }).filter(co => co.name);
 }
 
-function legacyNoteKeys(co) {
-  return co.contacts.map(c => NOTE_PREFIX + c.id);
-}
-
-function readNote(co) {
-  const key = companyNoteKey(co);
-  let value = null;
-  try { value = localStorage.getItem(key); } catch (e) {}
-  if (value === null) {
-    for (const oldKey of legacyNoteKeys(co)) {
-      try {
-        const old = localStorage.getItem(oldKey);
-        if (old) {
-          value = old;
-          try { localStorage.setItem(key, old); } catch (e) {}
-          break;
-        }
-      } catch (e) {}
+/* ==================== GitHub 云端存储 ==================== */
+const CLOUD = {
+  cfg: Object.assign({}, DEFAULT_CFG),
+  token: '',
+  sha: null,
+  lastSyncAt: '',
+  pushTimer: null,
+  chain: Promise.resolve(),
+  init() {
+    let cfg = {};
+    try { cfg = JSON.parse(readLS(LS_CFG, '{}')) || {}; } catch (e) { cfg = {}; }
+    this.cfg = Object.assign({}, DEFAULT_CFG, cfg);
+    this.token = readLS(LS_TOKEN, '') || '';
+    this.lastSyncAt = readLS('boss_gh_last_sync', '') || '';
+    return this;
+  },
+  configured() {
+    return !!(this.cfg.owner && this.cfg.repo);
+  },
+  writable() {
+    return this.configured() && !!this.token;
+  },
+  branch() {
+    return this.cfg.branch || 'main';
+  },
+  apiPath(rel) {
+    return `https://api.github.com/repos/${encodeURIComponent(this.cfg.owner)}/${encodeURIComponent(this.cfg.repo)}/contents/${rel.split('/').map(encodeURIComponent).join('/')}`;
+  },
+  repoLabel() {
+    return `${this.cfg.owner}/${this.cfg.repo}@${this.branch()}`;
+  },
+  async request(method, url, body, withAuth) {
+    const headers = { Accept: 'application/vnd.github+json' };
+    if (withAuth !== false && this.token) headers.Authorization = `Bearer ${this.token}`;
+    let payload;
+    if (body != null) {
+      headers['Content-Type'] = 'application/json';
+      payload = JSON.stringify(body);
     }
+    let res;
+    try {
+      res = await fetch(url, { method, headers, body: payload, cache: 'no-store' });
+    } catch (err) {
+      throw new Error('网络请求失败，请检查网络');
+    }
+    return res;
+  },
+  async getMeta(rel) {
+    if (!this.writable()) return null;
+    const res = await this.request('GET', this.apiPath(rel));
+    if (res.status === 404) return null;
+    if (res.status === 401 || res.status === 403) throw new Error('Token 无效或没有该仓库的 Contents 权限');
+    if (!res.ok) throw new Error(`读取仓库信息失败（HTTP ${res.status}）`);
+    const j = await res.json();
+    return { sha: j.sha, size: j.size };
+  },
+  async putFile(rel, base64, message, sha, isRetry) {
+    const body = { message, content: base64, branch: this.branch() };
+    if (sha) body.sha = sha;
+    const res = await this.request('PUT', this.apiPath(rel), body);
+    if (res.status === 409 || res.status === 422) {
+      if (!isRetry) {
+        const meta = await this.getMeta(rel);
+        return this.putFile(rel, base64, message, meta ? meta.sha : null, true);
+      }
+      throw new Error('conflict');
+    }
+    if (res.status === 401 || res.status === 403) throw new Error('Token 无权限写入该仓库');
+    if (!res.ok) {
+      let detail = '';
+      try { const j = await res.json(); detail = j && j.message ? `：${j.message}` : ''; } catch (e) {}
+      throw new Error(`写入仓库失败（HTTP ${res.status}）${detail}`);
+    }
+    return res.json();
+  },
+  async readData() {
+    // 有 Token 时走 Contents API，避免 Pages/raw 的 CDN 缓存读到旧数据
+    if (this.writable()) {
+      const res = await this.request('GET', this.apiPath('data.json'));
+      if (res.status === 404) return null;
+      if (res.status === 401 || res.status === 403) throw new Error('Token 无效或没有该仓库的读取权限');
+      if (!res.ok) throw new Error(`读取 data.json 失败（HTTP ${res.status}）`);
+      const j = await res.json();
+      const data = JSON.parse(base64ToUtf8(j.content));
+      this.sha = j.sha;
+      return data;
+    }
+    const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`读取 data.json 失败（HTTP ${res.status}）`);
+    return res.json();
+  },
+  buildPayload() {
+    return {
+      version: 1,
+      app: 'BOSS 公司联系人',
+      updatedAt: new Date().toISOString(),
+      companies: state.companies
+    };
+  },
+  schedulePush() {
+    if (!this.writable()) return;
+    if (this.pushTimer) clearTimeout(this.pushTimer);
+    this.pushTimer = setTimeout(() => {
+      this.pushTimer = null;
+      this.enqueue();
+    }, 900);
+  },
+  enqueue() {
+    this.chain = this.chain.then(() => this.pushNow()).catch(err => {
+      writeLS('boss_gh_dirty', '1');
+      updateSyncBar();
+      toast(err && err.message === 'conflict'
+        ? '仓库里的 data.json 已被其他设备更新，请先「从仓库拉取」再修改'
+        : `云端同步失败：${(err && err.message) || err}`, true);
+    });
+    return this.chain;
+  },
+  async pushNow() {
+    if (!this.writable()) return false;
+    const payload = this.buildPayload();
+    const meta = await this.getMeta('data.json');
+    const remoteSha = meta ? meta.sha : null;
+    if (this.sha && remoteSha && remoteSha !== this.sha) {
+      throw new Error('conflict');
+    }
+    const res = await this.putFile('data.json', utf8ToBase64(JSON.stringify(payload, null, 2)),
+      `更新联系人备注 ${nowStamp()}`, remoteSha || undefined);
+    this.sha = res && res.content ? res.content.sha : null;
+    this.lastSyncAt = nowStamp();
+    writeLS('boss_gh_last_sync', this.lastSyncAt);
+    writeLS('boss_gh_dirty', null);
+    writeLS(LS_PENDING, null);
+    updateSyncBar();
+    return true;
   }
-  return value || '';
+};
+
+/* ==================== 待同步修改（本地兜底） ==================== */
+function readPending() {
+  try { return JSON.parse(readLS(LS_PENDING, '{}')) || {}; } catch (e) { return {}; }
+}
+function writePending(map) {
+  const keys = Object.keys(map);
+  if (!keys.length) writeLS(LS_PENDING, null);
+  else writeLS(LS_PENDING, JSON.stringify(map));
+}
+function applyPending() {
+  const pending = readPending();
+  const names = Object.keys(pending);
+  if (!names.length) return 0;
+  let applied = 0;
+  state.companies.forEach(co => {
+    if (Object.prototype.hasOwnProperty.call(pending, co.name)) {
+      co.note = String(pending[co.name] || '');
+      applied++;
+    }
+  });
+  return applied;
 }
 
-function writeNote(co, value) {
-  const key = companyNoteKey(co);
-  try {
-    if (value) localStorage.setItem(key, value);
-    else localStorage.removeItem(key);
-  } catch (e) {}
+/* ==================== 渲染 ==================== */
+const listEl = document.getElementById('list');
+const searchEl = document.getElementById('search');
+const clearBtn = document.getElementById('clearBtn');
+const emptyEl = document.getElementById('empty');
+const emptyClear = document.getElementById('emptyClear');
+const loadErrorEl = document.getElementById('loadError');
+const loadErrorText = document.getElementById('loadErrorText');
+const totalCount = document.getElementById('totalCount');
+const footCount = document.getElementById('footCount');
+const repoLabelEl = document.getElementById('repoLabel');
+const syncBar = document.getElementById('syncBar');
+const syncText = document.getElementById('syncText');
+const overlay = document.getElementById('overlay');
+const sheetName = document.getElementById('sheetName');
+const sheetSub = document.getElementById('sheetSub');
+const noteInput = document.getElementById('noteInput');
+const noteHint = document.getElementById('noteHint');
+const noteSave = document.getElementById('noteSave');
+const noteClear = document.getElementById('noteClear');
+const toastEl = document.getElementById('toast');
+const settingsOverlay = document.getElementById('settingsOverlay');
+const settingsStatus = document.getElementById('settingsStatus');
+
+const cardEls = {};
+let editing = null;
+let toastTimer = null;
+
+function toast(msg, isError) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  toastEl.style.background = isError ? '#b91c1c' : '#111827';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+
+function updateSyncBar() {
+  const pendingCount = Object.keys(readPending()).length;
+  const dirty = readLS('boss_gh_dirty', '') === '1';
+  syncBar.dataset.state = 'ok';
+  if (state.loadError) {
+    syncBar.dataset.state = 'error';
+    syncText.textContent = '数据加载失败';
+  } else if (!CLOUD.writable()) {
+    syncBar.dataset.state = 'readonly';
+    syncText.textContent = '只读 · 填写 Token 后可修改备注';
+  } else if (pendingCount || dirty) {
+    syncBar.dataset.state = 'dirty';
+    syncText.textContent = '有未同步的备注修改，点此重试';
+  } else {
+    syncBar.dataset.state = 'ok';
+    syncText.textContent = `已连接 ${CLOUD.repoLabel()}` + (CLOUD.lastSyncAt ? ` · 同步于 ${CLOUD.lastSyncAt.slice(11)}` : '');
+  }
+  repoLabelEl.textContent = CLOUD.configured() ? CLOUD.repoLabel() : 'boss-contacts';
+}
+
+function hrSummary(co) {
+  const first = co.hrs[0];
+  if (!first) return '';
+  let text = 'HR：' + first.name;
+  if (first.title) text += ' · ' + first.title;
+  if (co.hrs.length > 1) text += ' 等 ' + co.hrs.length + ' 人';
+  return text;
 }
 
 function updateNoteUI(co) {
   const el = cardEls[co.name];
   if (!el) return;
-  const note = readNote(co);
+  const note = co.note || '';
   const btn = el.querySelector('.note-btn');
   const prev = el.querySelector('.note-preview');
   if (note) {
@@ -391,52 +684,6 @@ function updateNoteUI(co) {
   }
 }
 
-function toast(msg) {
-  toastEl.textContent = msg;
-  toastEl.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1600);
-}
-
-function openNote(co) {
-  editing = co;
-  noteInput.value = readNote(co);
-  sheetName.textContent = co.name;
-  const hrText = co.contacts.length + ' 位 HR';
-  sheetSub.textContent = hrText + (co.loc ? ' · ' + co.loc : '');
-  overlay.hidden = false;
-  requestAnimationFrame(() => overlay.classList.add('show'));
-  document.body.classList.add('lock');
-  setTimeout(() => {
-    try { noteInput.focus({ preventScroll: true }); } catch (e) {}
-  }, 80);
-}
-
-function saveNote() {
-  if (!editing) return;
-  const value = noteInput.value.trim();
-  writeNote(editing, value);
-  updateNoteUI(editing);
-  toast(value ? '备注已保存' : '备注已清除');
-}
-
-function closeSheet(save) {
-  if (save) saveNote();
-  overlay.classList.remove('show');
-  document.body.classList.remove('lock');
-  editing = null;
-  setTimeout(() => { overlay.hidden = true; }, 200);
-}
-
-function hrSummary(co) {
-  const first = co.contacts[0];
-  if (!first) return '';
-  let text = 'HR：' + first.name;
-  if (first.title) text += ' · ' + first.title;
-  if (co.contacts.length > 1) text += ' 等 ' + co.contacts.length + ' 人';
-  return text;
-}
-
 function buildCard(co) {
   const card = document.createElement('div');
   card.className = 'contact company-card';
@@ -444,7 +691,7 @@ function buildCard(co) {
     co.name,
     co.loc,
     co.companyPhone,
-    ...co.contacts.flatMap(c => [c.name, c.title, c.job, c.phone])
+    ...co.hrs.flatMap(c => [c.name, c.title, c.job, c.phone])
   ].join(' ').toLowerCase();
 
   const phoneHtml = co.companyPhone
@@ -457,7 +704,7 @@ function buildCard(co) {
       '</div>'
     : '<div class="company-phone"><span class="cp-label">公司电话</span><span class="cp-empty">—</span></div>';
 
-  const hrItems = co.contacts.map(c =>
+  const hrItems = co.hrs.map(c =>
     '<div class="hr-item">' +
       '<div class="hr-main">' +
         '<span class="hr-name">' + esc(c.name) + '</span>' +
@@ -498,8 +745,10 @@ function buildCard(co) {
 }
 
 function render() {
+  listEl.innerHTML = '';
+  Object.keys(cardEls).forEach(k => delete cardEls[k]);
   GROUP_DEFS.forEach(g => {
-    const items = COMPANIES.filter(co => co.region === g.region);
+    const items = state.companies.filter(co => co.region === g.region);
     if (!items.length) return;
     const section = document.createElement('section');
     section.className = 'group';
@@ -513,8 +762,8 @@ function render() {
     items.forEach(co => wrap.appendChild(buildCard(co)));
     listEl.appendChild(section);
   });
-  totalCount.textContent = COMPANIES.length + ' 家';
-  footCount.textContent = COMPANIES.length;
+  totalCount.textContent = state.companies.length + ' 家';
+  footCount.textContent = state.companies.length;
 }
 
 function applyFilter() {
@@ -531,10 +780,133 @@ function applyFilter() {
     section.querySelector('.gcount').textContent = visible;
     if (visible) any = true;
   });
-  emptyEl.hidden = any;
+  emptyEl.hidden = any || !!state.loadError;
   clearBtn.hidden = !q;
 }
 
+/* ==================== 备注编辑 ==================== */
+function openNote(co) {
+  editing = co;
+  const canEdit = CLOUD.writable();
+  noteInput.value = co.note || '';
+  noteInput.readOnly = !canEdit;
+  sheetName.textContent = co.name;
+  sheetSub.textContent = co.hrs.length + ' 位 HR' + (co.loc ? ' · ' + co.loc : '');
+  noteHint.textContent = canEdit
+    ? '保存后自动写入 GitHub 仓库（约 1 秒），手机和电脑共用同一份。'
+    : '当前为只读模式：请点右上角「同步设置」填写 Token 后才能修改。';
+  noteSave.disabled = !canEdit;
+  noteSave.style.opacity = canEdit ? '' : '.5';
+  noteClear.disabled = !canEdit;
+  noteClear.style.opacity = canEdit ? '' : '.5';
+  overlay.hidden = false;
+  requestAnimationFrame(() => overlay.classList.add('show'));
+  document.body.classList.add('lock');
+  if (canEdit) setTimeout(() => {
+    try { noteInput.focus({ preventScroll: true }); } catch (e) {}
+  }, 80);
+}
+
+function saveNote() {
+  if (!editing) return;
+  if (!CLOUD.writable()) {
+    toast('只读模式，请先填写 Token', true);
+    return;
+  }
+  const value = noteInput.value.trim();
+  const co = editing;
+  if ((co.note || '') === value) {
+    closeSheet(false);
+    return;
+  }
+  co.note = value;
+  const pending = readPending();
+  pending[co.name] = value;
+  writePending(pending);
+  updateNoteUI(co);
+  updateSyncBar();
+  toast('备注已保存，正在同步…');
+  CLOUD.schedulePush();
+  closeSheet(false);
+}
+
+function closeSheet(save) {
+  if (save) { saveNote(); return; }
+  overlay.classList.remove('show');
+  document.body.classList.remove('lock');
+  editing = null;
+  setTimeout(() => { overlay.hidden = true; }, 200);
+}
+
+/* ==================== 设置面板 ==================== */
+function openSettings() {
+  document.getElementById('ghOwner').value = CLOUD.cfg.owner || DEFAULT_CFG.owner;
+  document.getElementById('ghRepo').value = CLOUD.cfg.repo || DEFAULT_CFG.repo;
+  document.getElementById('ghBranch').value = CLOUD.cfg.branch || DEFAULT_CFG.branch;
+  document.getElementById('ghToken').value = CLOUD.token || '';
+  setSettingsStatus(
+    CLOUD.writable()
+      ? `已连接 ${CLOUD.repoLabel()}，可读写。`
+      : `未填写 Token：当前只读。数据来源 ${CLOUD.repoLabel()}。`
+  );
+  settingsOverlay.hidden = false;
+  requestAnimationFrame(() => settingsOverlay.classList.add('show'));
+  document.body.classList.add('lock');
+}
+
+function closeSettings() {
+  settingsOverlay.classList.remove('show');
+  document.body.classList.remove('lock');
+  setTimeout(() => { settingsOverlay.hidden = true; }, 200);
+}
+
+function setSettingsStatus(text, kind) {
+  settingsStatus.textContent = text;
+  settingsStatus.className = 'status-line' + (kind ? ' ' + kind : '');
+}
+
+async function loadFromCloud(silent) {
+  const data = await CLOUD.readData();
+  if (!data || !Array.isArray(data.companies) || !data.companies.length) {
+    throw new Error('仓库里的 data.json 为空或格式不正确');
+  }
+  state.companies = normalizeCompanies(data.companies);
+  state.loadError = '';
+  applyPending();
+  render();
+  applyFilter();
+  updateSyncBar();
+  if (!silent) toast('已从仓库载入最新数据');
+}
+
+async function boot() {
+  CLOUD.init();
+  updateSyncBar();
+
+  // 填了 Token 才刷新 sha，避免只读时无意义的鉴权请求
+  if (CLOUD.writable()) {
+    CLOUD.getMeta('data.json').then(meta => {
+      CLOUD.sha = meta ? meta.sha : null;
+    }).catch(() => {});
+  }
+
+  try {
+    await loadFromCloud(true);
+    if (Object.keys(readPending()).length) {
+      toast('有未同步的备注修改，正在重试上传…');
+      CLOUD.enqueue();
+    }
+  } catch (err) {
+    state.loadError = err.message || String(err);
+    loadErrorText.textContent = '数据加载失败：' + state.loadError;
+    loadErrorEl.hidden = false;
+    listEl.innerHTML = '';
+    totalCount.textContent = '';
+    updateSyncBar();
+  }
+}
+
+/* ==================== 事件绑定 ==================== */
 searchEl.addEventListener('input', applyFilter);
 clearBtn.addEventListener('click', () => {
   searchEl.value = '';
@@ -546,22 +918,112 @@ emptyClear.addEventListener('click', () => {
   applyFilter();
   searchEl.focus();
 });
+document.getElementById('loadRetry').addEventListener('click', () => {
+  loadErrorEl.hidden = true;
+  boot();
+});
+document.getElementById('syncBtn').addEventListener('click', openSettings);
 noteSave.addEventListener('click', () => closeSheet(true));
-document.getElementById('noteClear').addEventListener('click', () => {
+noteClear.addEventListener('click', () => {
+  if (!CLOUD.writable()) { toast('只读模式，请先填写 Token', true); return; }
   noteInput.value = '';
   closeSheet(true);
 });
-document.getElementById('sheetClose').addEventListener('click', () => closeSheet(true));
+document.getElementById('sheetClose').addEventListener('click', () => closeSheet(false));
 overlay.addEventListener('click', e => {
-  if (e.target === overlay) closeSheet(true);
+  if (e.target === overlay) closeSheet(false);
+});
+document.getElementById('settingsClose').addEventListener('click', closeSettings);
+settingsOverlay.addEventListener('click', e => {
+  if (e.target === settingsOverlay) closeSettings();
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !overlay.hidden) closeSheet(true);
+  if (e.key !== 'Escape') return;
+  if (!overlay.hidden) closeSheet(false);
+  else if (!settingsOverlay.hidden) closeSettings();
 });
 
-render();
-applyFilter();
+document.getElementById('ghSave').addEventListener('click', async () => {
+  const owner = document.getElementById('ghOwner').value.trim();
+  const repo = document.getElementById('ghRepo').value.trim();
+  const branch = document.getElementById('ghBranch').value.trim() || 'main';
+  const token = document.getElementById('ghToken').value.trim();
+  if (!owner || !repo) { setSettingsStatus('请填写 GitHub 用户名和仓库名', 'err'); return; }
 
+  CLOUD.cfg = { owner, repo, branch };
+  CLOUD.token = token;
+  writeLS(LS_CFG, JSON.stringify(CLOUD.cfg));
+  writeLS(LS_TOKEN, token || null);
+  CLOUD.sha = null;
+
+  if (!CLOUD.writable()) {
+    setSettingsStatus('已保存连接信息（未填 Token，仍为只读）', 'ok');
+    updateSyncBar();
+    render();
+    return;
+  }
+
+  setSettingsStatus('正在读取仓库数据…');
+  try {
+    await loadFromCloud(true);
+    const meta = await CLOUD.getMeta('data.json');
+    CLOUD.sha = meta ? meta.sha : null;
+    setSettingsStatus(`连接成功：${CLOUD.repoLabel()}，共 ${state.companies.length} 家公司。`, 'ok');
+    updateSyncBar();
+    toast('已连接仓库');
+  } catch (err) {
+    setSettingsStatus('读取失败：' + (err.message || err), 'err');
+    updateSyncBar();
+  }
+});
+
+document.getElementById('ghPull').addEventListener('click', async () => {
+  if (!CLOUD.configured()) { setSettingsStatus('请先填写仓库信息', 'err'); return; }
+  if (Object.keys(readPending()).length && !confirm('本地有未同步的备注修改，从仓库拉取会覆盖它们。继续？')) return;
+  setSettingsStatus('正在从仓库拉取…');
+  try {
+    writePending({});
+    writeLS('boss_gh_dirty', null);
+    await loadFromCloud(true);
+    const meta = await CLOUD.getMeta('data.json').catch(() => null);
+    if (CLOUD.writable()) CLOUD.sha = meta ? meta.sha : null;
+    setSettingsStatus(`已拉取：共 ${state.companies.length} 家公司。`, 'ok');
+    updateSyncBar();
+  } catch (err) {
+    setSettingsStatus('拉取失败：' + (err.message || err), 'err');
+  }
+});
+
+document.getElementById('ghPush').addEventListener('click', async () => {
+  if (!CLOUD.writable()) { setSettingsStatus('请先填写 Token', 'err'); return; }
+  if (!confirm('将把当前页面数据整体写入仓库 data.json，覆盖仓库现有内容。继续？')) return;
+  setSettingsStatus('正在上传，请勿关闭页面…');
+  try {
+    const meta = await CLOUD.getMeta('data.json');
+    CLOUD.sha = meta ? meta.sha : null;
+    await CLOUD.pushNow();
+    setSettingsStatus(`上传完成：${state.companies.length} 家公司。`, 'ok');
+    updateSyncBar();
+    toast('已上传到仓库');
+  } catch (err) {
+    setSettingsStatus('上传失败：' + (err.message || err), 'err');
+  }
+});
+
+document.getElementById('ghClear').addEventListener('click', () => {
+  if (!confirm('清除后本机变为只读，需要重新填写 Token 才能修改。仓库数据不受影响。继续？')) return;
+  CLOUD.token = '';
+  CLOUD.sha = null;
+  writeLS(LS_TOKEN, null);
+  document.getElementById('ghToken').value = '';
+  setSettingsStatus('Token 已清除，当前只读。', 'ok');
+  updateSyncBar();
+  render();
+  applyFilter();
+});
+
+/* ==================== 启动 ==================== */
+boot();
 </script>
 </body>
 </html>
